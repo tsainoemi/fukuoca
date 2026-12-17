@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>福岡跨年 6 天 5 夜行程</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#16233a;--mute:#5d6b80;--line:#d9dfe7;--accent:#1d4ed8;
+--ic:#0e7c66;--jr:#c2410c;--st:#7c3aed;--tx:#a16207;--wk:#475569;--fr:#0369a1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1622;--card:#182233;--ink:#e8edf5;--mute:#9aa8bd;--line:#2a374c;--accent:#7aa2ff;
+--ic:#4fd1b0;--jr:#ff9a62;--st:#b69cff;--tx:#e8c25a;--wk:#a3b1c4;--fr:#5cc0f0}}
+:root[data-theme="dark"]{--bg:#0f1622;--card:#182233;--ink:#e8edf5;--mute:#9aa8bd;--line:#2a374c;--accent:#7aa2ff;--ic:#4fd1b0;--jr:#ff9a62;--st:#b69cff;--tx:#e8c25a;--wk:#a3b1c4;--fr:#5cc0f0}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{padding:22px 16px 8px;max-width:760px;margin:0 auto}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:.02em}
+.sub{color:var(--mute);font-size:13px}
+main{max-width:760px;margin:0 auto;padding:0 12px 60px}
+.tickets{display:grid;gap:8px;margin:12px 0}
+.tk{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:9px 12px;font-size:13px}
+.tk b{display:block;font-size:14px}.tk span{color:var(--mute)}
+.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.days{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.views{display:flex;gap:6px;padding:0 0 8px}
+.views button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .views button[aria-pressed="true"]{color:#0f1622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .views button[aria-pressed="true"]{color:#0f1622}}
+nav.days button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;line-height:1.3;text-align:left}
+nav.days button small{display:block;color:var(--mute);font-size:11px}
+nav.days button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.days button[aria-selected="true"] small{color:inherit;opacity:.75}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;align-items:center;font-size:12px;color:var(--mute)}
+.chip{border:1px solid var(--c,var(--line));color:var(--c,var(--ink));background:transparent;border-radius:99px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--c,var(--ink));color:var(--bg)}
+h2{font-size:19px;margin:14px 0 2px}
+.dnote{font-size:13px;color:var(--mute);margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.time{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.item h3{font-size:16px;margin:1px 0 4px}
+.note{font-size:13px;color:var(--mute);margin:2px 0}
+.places{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pl{font-size:12px;border:1px dashed var(--line);border-radius:6px;padding:3px 8px;color:var(--ink);text-decoration:none}
+.pl:hover{border-color:var(--accent)}
+.seg{margin-top:9px;border-top:1px solid var(--line);padding-top:9px;transition:opacity .15s}
+.seg.dim{opacity:.25}
+.route{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+.route i{font-style:normal;color:var(--mute);font-weight:400}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:1px 7px;margin-right:6px}
+:root[data-theme="dark"] .tag{color:#0f1622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#0f1622}}
+.alt{font-size:11px;border:1px solid var(--mute);color:var(--mute);border-radius:4px;padding:0 5px}
+.meta{font-size:13px;color:var(--mute);margin:3px 0 7px}
+.go{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:13px;font-weight:600}
+:root[data-theme="dark"] .go{color:#0f1622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#0f1622}}
+.go:focus-visible,.chip:focus-visible,nav button:focus-visible,.pl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{color:var(--mute);font-size:12px;margin-top:24px}
+.dnote a{color:var(--accent);margin-left:8px}
+.shop{font-size:13px;color:var(--mute);margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.area{margin:12px 0}
+.area summary{cursor:pointer;font-weight:700;font-size:15px;padding:6px 0;list-style:none}
+.area summary::-webkit-details-marker{display:none}
+.area summary small{color:var(--mute);font-weight:400}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.rt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rt b{font-size:14px}
+.mp{font-size:12px;color:var(--accent);white-space:nowrap;text-decoration:none;font-weight:600}
+.rg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.rg .tag{margin-right:0}
+.row .meta{margin:0;font-size:12px}
+.loc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}
+.loc select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 8px;font:inherit;font-size:12px;max-width:100%}
+.rec{border:2px solid var(--accent);border-radius:10px;padding:8px 10px;margin:10px 0}
+.rec>b{display:block;font-size:14px;margin-bottom:6px}
+.planb{background:var(--card);border:2px dashed var(--accent);border-radius:10px;padding:8px 12px;margin:10px 0}
+.planb summary{cursor:pointer;font-weight:700;font-size:15px}
+.planb>.note{margin:8px 0;line-height:1.7}
+.planb .item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:8px 0 0;padding:8px 0 0}
+.qt{font-size:12px;margin:3px 0 4px;font-weight:600}
+.qt-b{color:var(--st)}.qt-w{color:var(--tx)}.qt-n{color:var(--ic)}
+.sticky{margin-top:8px}
+.sticky textarea{display:block;width:100%;background:#fff6a8;color:#3b3200;border:1px solid #e6d45c;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;line-height:1.5;resize:vertical;min-height:44px}
+.sticky textarea::placeholder{color:#8a7c2e}
+.daynote{margin:10px 0 6px}.daynote b{display:block;font-size:13px;margin-bottom:4px}
+.addn{border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:6px;font:inherit;font-size:12px;padding:2px 8px;margin-top:8px;cursor:pointer}
+.addn:hover{border-color:var(--accent);color:var(--accent)}
+#syncinfo{display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+<h1>福岡跨年 6 天 5 夜</h1>
+<div class="sub">2026/12/31 – 2027/01/05｜住宿：montan HAKATA（博多區博多駅東 3-6-11）</div>
+</header>
+<main>
+
+<div class="stick"><nav class="days" id="days" role="tablist" aria-label="選擇日期"></nav>
+<div class="views" id="views"><button data-v="plan" aria-pressed="true">🗓 行程與導航</button><button data-v="food" aria-pressed="false">🍴 餐廳推薦</button></div></div>
+<div class="filters" id="filters"><span>票券篩選：</span></div>
+<section id="day"></section>
+<footer>導航按鈕會開啟 Google Maps 路線規劃（可在手機直接喚起 App）。實際班次、營業時間與訂位請出發前再確認。<span id="syncinfo"></span></footer>
+</main>
+<script>
+var H="montan HAKATA 福岡市博多区博多駅東3-6-11";
+var K={ic:["交通 IC 卡","var(--ic)"],jr:["JR 廣域版 2 日券","var(--jr)"],st:["西鐵太宰府・柳川套票","var(--st)"],tx:["計程車（自費）","var(--tx)"],wk:["步行","var(--wk)"],fr:["免費接駁","var(--fr)"]};
+var T=[
+["jr","JR KYUSHU MOBILE PASS（福岡廣域版 2 日電子券）","使用日：1/3（日）～ 1/4（一）"],
+["st","西鐵太宰府・柳川觀光套票（實體票）","1/4（一）早上於西鐵福岡（天神）站兌換"],
+["ic","交通 IC 卡（Suica / ICOCA / Apple Pay）","全程通用：地鐵、西鐵公車、超商"]];
+var D=[
+{d:"12/31",w:"四",t:"抵達福岡 ＋ 天神藥院逛街 ＋ 櫛田神社跨年",it:[
+{t:"06:50–10:00",h:"抵達福岡機場 → 飯店寄放行李",n:"寄放後步行至博多駅筑紫口，確認隔日一日遊集合點。",s:[
+{f:"福岡空港 国際線旅客ターミナル",t:"montan HAKATA 福岡市博多区博多駅東3-6-11",k:"tx",d:"約 10 分鐘・約 ¥1,700"},
+{f:H,t:"博多駅 筑紫口",k:"wk",d:"確認集合點"}]},
+{t:"11:00–13:00",h:"博多車站周邊午餐",n:"順便在車站超商買好 1/2 一日遊早餐。",p:["麺屋 いしヰ 博多","博多一幸舎 博多本店"],s:[
+{f:H,t:"麺屋 いしヰ 博多",k:"wk",d:"約 8–10 分鐘"}]},
+{t:"13:00–16:45",h:"天神 → 藥院逛街（彈性）",n:"逛街時間看狀況調整：想先放行李或休息，可在約 15:30 搭七隈線回飯店 Check-in 再出發；逛得久就晚餐後再回飯店。博多運河城去年公告 12/31 商店約營業到 19:00、餐飲到 21:00（舊公告，請確認），想逛請排在晚餐前。",s:[
+{f:"博多駅",t:"天神駅",k:"ic",d:"福岡地鐵空港線，約 5 分鐘"},
+{f:"福岡PARCO",t:"薬院駅",v:["天神地下街","ミーナ天神","モンベル 福岡天神店","パンストック 天神店"],k:"wk",d:"逛街動線：PARCO → 天神地下街 → mina 天神 → mont-bell → Pain Stock → 藥院"},
+{f:"薬院駅",t:"博多駅",k:"ic",alt:1,d:"想先回飯店 Check-in：福岡地鐵七隈線，約 5 分鐘，再步行回飯店"}]},
+{t:"17:15–18:45",h:"晚餐：鰻魚四代目菊川 中洲春吉店（已訂位）",n:"12/31 17:15 已訂位；請提前 10 分鐘抵達，並確認店家 12/31 營業時間。",p:["四代目菊川 中洲春吉店"],s:[
+{f:"天神南駅",t:"鰻魚四代目菊川 中洲春吉店",u:"https://maps.app.goo.gl/USMtbkiRSR2F2R6P6?g_st=ic",k:"wk",d:"步行約 10–15 分鐘（以 Google 為準）；點導航會開啟你儲存的地點"}]},
+{t:"19:00–21:00",h:"博多運河城（看 20:00 秀，不吃一蘭）",n:"原行程寫 20:00 拉麵秀，我沒有查證秀的內容與地點，請到現場看公告。運河城去年公告 12/31 商店約 19:00 結束、餐飲到 21:00（舊公告），晚餐後商店可能已關；想逛街建議排在晚餐前。",p:["キャナルシティ博多"],s:[
+{f:"中洲春吉",t:"キャナルシティ博多",k:"wk",d:"步行約 10–15 分鐘（以 Google 為準）"}]},
+{t:"21:00–22:30",h:"回飯店 Check-in 休息",n:"若下午已先 Check-in，這段直接休息或準備跨年。",s:[
+{f:"キャナルシティ博多",t:H,k:"wk",d:"步行約 20–25 分鐘（以 Google 為準）"},
+{f:"櫛田神社前駅",t:"博多駅",k:"ic",alt:1,d:"福岡地鐵七隈線 1 站，再步行回飯店"}]},
+{t:"22:45–00:30",h:"櫛田神社跨年",s:[
+{f:H,t:"櫛田神社",k:"wk",d:"約 15–20 分鐘"},
+{f:"博多駅",t:"櫛田神社前駅",k:"ic",alt:1,d:"福岡地鐵七隈線，1 站"}]}]},
+{d:"1/1",w:"五",t:"高千穗・阿蘇一日遊",it:[
+{t:"07:50",h:"集合出發",n:"路線：博多駅 → 上色見熊野座神社 → 高千穗峽 → 阿蘇山（中岳火口／草千里） → 博多駅",s:[
+{f:H,t:"博多駅 筑紫口",k:"wk",d:"約 8–10 分鐘"}]},
+{t:"19:00",h:"返回博多車站 ＋ 晚餐",n:"1/2 車站百貨多已恢復營業，仍建議鎖定車站內美食街。",p:["博多デイトス 博多めん街道","麺や兼虎 博多デイトス店","博多らーめん Shin-Shin 博多デイトス店"]}]},
+{d:"1/2",w:"六",t:"MARK IS 福岡百道 → 福岡塔 → 大濠公園",it:[
+{t:"09:30–11:30",h:"博多車站早餐 ＋ 甜點採買",n:"I'm donut? 與可麗露建議早上先買。",p:["Shake Shack 博多駅店","I'm donut? 福岡店","治一郎 アミュプラザ博多店"]},
+{t:"11:30–15:30",h:"MARK IS 福岡百道 ＋ 午餐",n:"巴士總站 1 樓 6 號乘車處搭 300／301／303 號。元旦可能為假日班次，請先查時刻。",p:["MARK IS 福岡ももち","みずほPayPayドーム福岡"],s:[
+{f:"博多バスターミナル",t:"MARK IS 福岡ももち",k:"ic",d:"西鐵公車，約 20 分鐘直達"},
+{f:"博多駅",t:"唐人町駅",k:"ic",alt:1,d:"備案：福岡地鐵空港線，再步行 15 分鐘"}]},
+{t:"15:30–17:30",h:"福岡塔（門票 ¥1,000）",n:"建議 16:30 前登塔，看夕陽＋夜景。（元旦營業時間請先確認）",s:[
+{f:"MARK IS 福岡ももち",t:"福岡タワー",k:"wk",d:"約 10 分鐘"}]},
+{t:"17:45–20:30",h:"大濠公園 ＋ 晚餐",n:"晚餐擇一。",p:["天ぷら 天安 大濠","魚とごはん 凪 大濠"],s:[
+{f:"福岡タワー",t:"大濠公園",k:"ic",d:"西鐵公車，約 10 分鐘"},
+{f:"大濠公園駅",t:"博多駅",k:"ic",d:"福岡地鐵空港線，約 8–10 分鐘（也可從赤坂駅搭）"}]}]},
+{d:"1/3",w:"日",t:"宮地嶽神社 → 小倉城 → 皿倉山夜景",b:{h:"跳過宮地嶽，改走小倉＋THE OUTLETS 北九州＋皿倉山（視天氣、體力調整）",r:["下雨或強風：皿倉山纜車可能停駛，請先查官方運行資訊；改成只玩小倉＋outlet，晚餐回博多。","起得晚或太累：跳過宮地嶽神社（原行程最費時的繞路），博多直接搭特急到小倉；皿倉山也可以省略。","三個點都想去：照下面時間走，皿倉山和回程與原計畫完全相同，只是把宮地嶽換成 outlet。","JR 廣域 2 日券（第 1 天）：博多、小倉、スペースワールド、八幡都在鹿兒島本線上，應在範圍內，請用 App 確認。"],it:[
+{t:"09:00–10:00",h:"博多 → 小倉",n:"沿用原行程的估計：特急 Sonic 自由席約 45 分鐘。",s:[{f:"JR 博多駅",t:"JR 小倉駅",k:"jr",d:"特急 Sonic（自由席），約 45 分鐘"}]},
+{t:"10:00–12:30",h:"小倉城＋魚町銀天街＋午餐",n:"下雨時以魚町銀天街（有頂棚）與車站周邊為主；mont-bell 小倉也在這段逛。",s:[{f:"JR 小倉駅",t:"小倉城",v:["魚町銀天街","旦過市場"],k:"wk",d:"小倉駅 → 魚町銀天街 → 旦過市場 → 小倉城"}]},
+{t:"12:30–13:00",h:"小倉 → THE OUTLETS KITAKYUSHU",n:"請搭有停スペースワールド駅的普通車，快速／特急不一定停，以 Google 地圖時刻為準；下車後步行約 2 分鐘。",s:[{f:"JR 小倉駅",t:"JR スペースワールド駅",k:"jr",d:"鹿兒島本線普通車，約 10 分鐘（以時刻為準）"},{f:"JR スペースワールド駅",t:"THE OUTLETS KITAKYUSHU",k:"wk",d:"步行約 2 分鐘"}]},
+{t:"13:00–15:30",h:"THE OUTLETS KITAKYUSHU 逛街＋午餐",n:"一般營業時間 10:00–20:00；1/3 實際營業時間請看官網。雨天可在此待久一點。",p:["THE OUTLETS KITAKYUSHU"]},
+{t:"15:30–16:15",h:"outlet → 皿倉山纜車站",s:[{f:"THE OUTLETS KITAKYUSHU",t:"JR スペースワールド駅",k:"wk",d:"步行約 2 分鐘"},{f:"JR スペースワールド駅",t:"JR 八幡駅",k:"jr",d:"鹿兒島本線普通車，約 2 站"},{f:"JR 八幡駅",t:"皿倉山ケーブルカー山麓駅",k:"fr",d:"官方免費接駁車（橘色站牌），約 10 分鐘"}]},
+{t:"16:15–17:45",h:"皿倉山夜景（可略過）",n:"纜車＋斜坡車來回 ¥1,230。強風或下雨時可能停駛，出發前請查官方公告。若不上山，從 outlet 直接回博多。",p:["皿倉山展望台"],s:[{f:"JR スペースワールド駅",t:"JR 博多駅",k:"jr",alt:1,d:"不上皿倉山時，直接回博多（Google 會自動安排轉乘）"}]},
+{t:"17:45–19:15",h:"回博多（與原行程相同）",s:[{f:"皿倉山ケーブルカー山麓駅",t:"JR 八幡駅",k:"fr",d:"免費官方接駁車，約 10 分鐘"},{f:"JR 八幡駅",t:"JR 小倉駅",k:"jr",d:"普通／快速，約 15 分鐘"},{f:"JR 小倉駅",t:"JR 博多駅",k:"jr",d:"特急 Sonic（自由席），約 45 分鐘"}]}]},it:[
+{t:"09:00–09:40",h:"博多 → 宮地嶽神社",n:"JR 廣域版 2 日券・第 1 天。",s:[
+{f:"JR 博多駅",t:"JR 福間駅",k:"jr",d:"鹿兒島本線快速（往小倉／門司港），約 25–30 分鐘"},
+{f:"福間駅 西口",t:"宮地嶽神社前",k:"ic",d:"西鐵巴士 1-1 號，約 5 分鐘"}]},
+{t:"09:40–11:10",h:"宮地嶽神社參拜（光之道）",p:["宮地嶽神社"]},
+{t:"11:10–12:10",h:"宮地嶽神社 → 小倉",s:[
+{f:"宮地嶽神社前",t:"JR 福間駅",k:"ic",d:"西鐵巴士 1-1 號，約 10 分鐘"},
+{f:"JR 福間駅",t:"JR 小倉駅",k:"jr",d:"特急 Sonic（自由席），約 35 分鐘"}]},
+{t:"12:10–15:30",h:"小倉午餐 ＋ 逛街",s:[
+{f:"JR 小倉駅",t:"小倉城",v:["魚町銀天街","旦過市場"],k:"wk",d:"小倉駅 → 魚町銀天街 → 旦過市場 → 小倉城"}]},
+{t:"15:30–16:15",h:"小倉 → 皿倉山纜車站",s:[
+{f:"JR 小倉駅",t:"JR 八幡駅",k:"jr",d:"鹿兒島本線快速（往博多），約 15 分鐘"},
+{f:"JR 八幡駅",t:"皿倉山ケーブルカー山麓駅",k:"fr",d:"出站往左側橘色站牌搭官方接駁車，約 10 分鐘"}]},
+{t:"16:15–17:45",h:"皿倉山登頂看夜景",n:"纜車＋斜坡車來回 ¥1,230，約 10 分鐘登頂。",p:["皿倉山展望台"]},
+{t:"17:45–19:15",h:"皿倉山 → 回博多",s:[
+{f:"皿倉山ケーブルカー山麓駅",t:"JR 八幡駅",k:"fr",d:"免費官方接駁車，約 10 分鐘"},
+{f:"JR 八幡駅",t:"JR 小倉駅",k:"jr",d:"普通／快速，約 15 分鐘"},
+{f:"JR 小倉駅",t:"JR 博多駅",k:"jr",d:"特急 Sonic（自由席），約 45 分鐘"}]}]},
+{d:"1/4",w:"一",t:"太宰府天滿宮 → 柳川暖桌船 → LaLaport 福岡",it:[
+{t:"08:00–09:00",h:"博多 → 換票 → 太宰府",n:"先在西鐵福岡（天神）站兌換套票實體票。",s:[
+{f:"博多駅",t:"天神南駅",k:"ic",d:"福岡地鐵七隈線，約 5 分鐘"},
+{f:"天神南駅",t:"西鉄福岡（天神）駅",k:"wk",d:"步行 5 分鐘並兌換套票"},
+{f:"西鉄福岡（天神）駅",t:"太宰府駅",k:"st",d:"天神大牟田線轉太宰府線，約 35 分鐘（二日市轉乘）"}]},
+{t:"09:00–12:30",h:"太宰府天滿宮 ＋ 表參道 ＋ 一蘭午餐",n:"建議順序：先參拜天滿宮 → 表參道吃天山ぷりん、抹茶拿鐵冰淇淋、梅枝餅 → 約 11:00 到一蘭（官方 10:00 開門，新年人潮多，早點去比較不用排；只收現金）→ 12:30 前後搭車離開。",p:["太宰府天満宮","一蘭 太宰府参道店","かさの家 太宰府","天山 太宰府"]},
+{t:"12:30–13:30",h:"太宰府 → 柳川",s:[
+{f:"太宰府駅",t:"西鉄柳川駅",k:"st",d:"太宰府線轉天神大牟田線特急（大牟田行），約 45 分鐘"}]},
+{t:"13:30–15:00",h:"柳川冬季暖桌船",n:"暖桌船 60 分鐘，下船後搭船家免費接駁回車站；不吃鰻魚。最後一班船與冬季班次請先確認。",p:["柳川観光開発 松月乗船場"],s:[
+{f:"柳川観光開発 松月乗船場",t:"西鉄柳川駅",k:"fr",d:"沖端附近搭船家免費接駁車"}]},
+{t:"15:00–16:00",h:"柳川 → LaLaport 福岡",n:"特急（福岡天神行）提早在西鐵大橋站下車。",s:[
+{f:"西鉄柳川駅",t:"西鉄大橋駅",k:"st",d:"天神大牟田線特急，約 43 分鐘"},
+{f:"西鉄大橋駅 東口",t:"ららぽーと福岡",k:"ic",d:"西鐵直達公車，約 10 分鐘"}]},
+{t:"16:00–20:00",h:"LaLaport 福岡 ＋ 鋼彈秀 ＋ 晚餐",n:"鋼彈秀：16:00、17:00、18:00 白天秀；19:00、19:30、20:00 夜間燈光秀。",p:["ららぽーと福岡","実物大νガンダム立像"]},
+{t:"20:00–20:20",h:"LaLaport → 回博多飯店",n:"JR 廣域版 2 日券・第 2 天。",s:[
+{f:"ららぽーと福岡",t:"JR 竹下駅",k:"wk",d:"步行 9 分鐘"},
+{f:"JR 竹下駅",t:"JR 博多駅",k:"jr",d:"鹿兒島本線普通車 1 站，約 3 分鐘"},
+{f:"JR 博多駅",t:H,k:"wk",d:"步行回飯店"}]}]},
+{d:"1/5",w:"二",t:"回程日（11:00 班機）",it:[
+{t:"08:30–08:45",h:"飯店退房 → 前往機場",n:"08:45 前抵達國際線航廈。",s:[
+{f:H,t:"福岡空港 国際線旅客ターミナル",k:"tx",d:"約 10–15 分鐘"}]},
+{t:"11:00",h:"搭機返台"}]}];
+
+var G="https://maps.app.goo.gl/",S="?g_st=ic";
+var ST={r:["已訂位","var(--ic)"],o:["去年公告營業","var(--ic)"],x:["可能休息","#dc2626"],q:["需確認","var(--mute)"]};
+// 每筆：[店名, 類型, 狀態, 備註, 你的地圖連結(可省略)]
+var R=[
+{sh:[["mina 天神（UQ／GU）"],["天神運動登山品牌","https://www.threads.com/share/BAifGX3aBX/"],["藥院 Also（日本製鞋）",G+"AfeFPCEPVQJLVvWc7"+S],["Alpen FUKUOKA（運河城旁大型運動戶外店，吃一蘭運河城時順路）"],["SUGI 藥局 博多車站東店（飯店附近藥妝）"],["DAISO（博多巴士總站內）"],["MaxValu 博多祇園店（櫛田神社前站，跨年前補給）"]],g:[
+{h:"午餐｜博多站周邊（11:00）",l:[
+["麺屋 いしヰ","麵","q","明太子是招牌；你的筆記：10 點左右到不用排隊。",G+"QphzNpgeK1QUVHK38"+S],
+["葉隱烏龍麵","烏龍麵","q","口味清淡；只收現金，11:00 開門（你的筆記）。",G+"ossc8YyXxNzf8aMk7"+S],
+["博多一幸舎 筑紫口店","豚骨拉麵","q","舊公告 12/31 營業到 17:00。行程原本寫的本店（總本店）舊公告 12/31 休，建議改去這間。"]]},
+{h:"午餐備案｜烏龍麵（吳服町、冷泉町、住吉）",l:[
+["うどん Miyake 呉服町","烏龍麵","q","吳服町一帶（你的清單）。"],
+["茶壺うどん 博多あかちょこべ","烏龍麵","q","冷泉町／祇園一帶的特色烏龍麵（你的清單）。"],
+["うどん平 住吉","烏龍麵","q","住吉神社附近（你的清單）。"]]},
+{h:"下午茶・咖啡（天神、藥院逛街途中）",l:[
+["REC COFFEE","咖啡","o","去年公告 12/31、1/2 起營業（1/1 休）。"],
+["コーデュロイカフェ","咖啡廳","o","去年公告 12/31～1/3 無休（天神）。"],
+["Connect Coffee 天神","咖啡","q","天神北、那珂川旁（你的清單）。"],
+["Coffee County Fukuoka","精品咖啡","q","高砂／藥院一帶，逛到藥院時順路（你的清單）。"]]},
+{h:"晚餐｜春吉（已訂位 17:15 與備案）",l:[
+["鰻魚四代目菊川 中洲春吉店","鰻魚","r","12/31 17:15 已訂位；請提前 10 分鐘抵達，並確認店家 12/31 營業時間。","https://maps.app.goo.gl/USMtbkiRSR2F2R6P6?g_st=ic","@"],
+["黒毛和牛 特上（天神店）","燒肉","q","特上＋1.5 倍，白飯湯免費加（你的筆記）。",G+"UXSZG1oSsMDttx4y9"+S],
+["博多 焼肉 八十八","燒肉","o","去年公告 12/31～1/3 無休，可當備案。"]]},
+{h:"晚餐備案｜藥院、天神南",l:[
+["鰻魚處山道 藥院","鰻魚","q","藥院一帶（你的清單）；建議先預約。"],
+["R Sri Lanka 薬院","咖哩","q","斯里蘭卡香料咖哩（你的清單）。"],
+["Hakata Motsusho 警固","牛腸鍋","q","警固／天神南一帶（你的清單）；牛腸鍋店跨年常休，請確認。"]]},
+{h:"午餐或晚餐備案｜大名",l:[
+["大名黑豚吉列豬扒","炸豬排","q","大名／西鐵福岡天神站附近（你的清單）。"],
+["GyutanYaki Senmonten Yokomasa","牛舌燒","q","大名一帶（你的清單）。"],
+["Niku no Yamasho","燒肉","q","大名一帶（你的清單）。"],
+["インドレストラン フォーシーズンミラン大名店","印度料理","q","大名一帶（你的清單）。"]]},
+{h:"宵夜・跨年蕎麥麵",l:[
+["蕎麥麵（天婦羅＋蕎麥麵）","蕎麥麵","q","在櫛田神社附近，跨年吃年越蕎麥麵（你的清單）；12/31 晚間請確認。",G+"EdkEveLZqi2xbHoe8"+S],
+["一蘭 キャナルシティ博多店","拉麵","q","20:00 有拉麵秀；通常全年營業，仍請確認。"],
+["餃子のかっちゃん 博多店","餃子","o","去年公告 12/31～1/3 營業。"],
+["信州蕎麥麵 Murata","蕎麥麵","q","冷泉町、櫛田神社周邊（你的清單）。"],
+["加邊屋 本店 蕎麥麵","蕎麥麵","q","川端通／中洲川端一帶（你的清單）。"],
+["博多鶏soba 建 TATERU","雞白湯拉麵","q","住吉／櫛田神社前站附近（你的清單）。"]]}]},
+{g:[{h:"晚餐｜博多車站（19:00 返抵）",l:[
+["博多らーめん Shin-Shin 博多デイトス店","拉麵","o","博多デイトス去年公告 12/31～1/3 營業；晚間打烊時間請確認。"],
+["麺や兼虎 博多デイトス店","拉麵","o","同上。"],
+["博多海鮮 金木犀","海鮮","o","去年公告 12/31～1/3 無休。"],
+["博多 焼肉 八十八","燒肉","o","去年公告 12/31～1/3 無休。"]]}]},
+{g:[
+{h:"早餐（大濠公園）",l:[
+["Mister Donut 大濠店","甜甜圈","q","你的清單；大濠公園散步前後的早餐。"],
+["&LOCALS 大濠公園","咖啡","q","你的清單；大濠公園一帶的咖啡店，早餐或下午茶都適合。"]]},
+{h:"早餐備案｜博多站",l:[
+["治一郎 アミュプラザ博多店","年輪蛋糕","x","アミュプラザ去年公告 1/1 多數店休（1/2 起恢復營業）；建議 12/31 先買好。"],
+["I’m donut? 福岡店","甜甜圈","q","建議早上先買。"],
+["Shake Shack 博多駅店","漢堡","q","行程原有，營業時間請確認。"],
+["Dacomecca 博多","烘焙麵包","q","博多站前附近（你的清單）。"]]},
+{h:"午餐（MARK IS、大濠公園或博多站）",l:[
+["BOSS E・ZO FUKUOKA 3F The FOODHALL","美食街","q","teamLab Forest 同棟 3F（設施資訊）；元旦營業請確認。"],
+["壽喜燒（午間特選套餐）","壽喜燒","q","你的清單；午間可吃特選壽喜燒套餐。",G+"AFCmg4WPUXvqcePU8"+S],
+["黒毛和牛（博多車站店）","燒肉","q","你的筆記：可改去天神店，人比較少；特上＋1.5 倍。",G+"buQ39kGCqwQ14Xyj8"+S],
+["MARK IS 福岡ももち 館內餐廳","美食街","q","元旦營業時間可能縮短或休館，出發前請確認。"],
+["博多一幸舍 本店","豚骨拉麵","x","你的清單；舊公告 1/1 休（1/2～1/5 營業 11:00–16:00），這天不適合，改其他日子。"]]},
+{h:"下午茶（福岡塔、大濠公園）",l:[
+["スターバックス 福岡大濠公園店","咖啡","q","位在大濠公園內，可看湖景。"],
+["MARK IS 福岡ももち 館內咖啡甜點","甜點","q","逛完順路喝一杯。"]]},
+{h:"晚餐｜福岡塔後（19:30 後，燒肉上或回中洲／博多）",l:[
+["焼肉 上 薬院","燒肉","q","你的計畫：1/1 晚上看時間去；沒有預約（不確定時間）。建議當天下午先打電話或線上試訂，現場候補要有等待的心理準備；元旦營業請確認。","https://www.instagram.com/yakiniku.j61?xtok=NGZnNzZkamprNW9n"],
+["一蘭 總本店（中洲）","拉麵","q","推薦保底：24 小時營業（你的清單），元旦最可能有開。","","一蘭 総本店 中洲"],
+["博多 焼肉 八十八","燒肉","o","推薦：去年公告 12/31～1/3 無休；想吃肉選這間。"],
+["博多拉麵 暖暮（中洲）","拉麵","q","營業至 4AM（你的清單）；元旦營業請確認。","","博多ラーメン 暖暮 中洲"],
+["博多水炊鍋 華味鳥（中洲）","水炊鍋","q","營業至 24:00（你的清單）；元旦營業請查官網公告。","","博多華味鳥 中洲"],
+["天ぷら 天安 大濠","天婦羅","q","行程原有，建議預約。"],
+["魚とごはん 凪 大濠","海鮮","q","行程原有，建議預約。"],
+["Unagi no eito（中洲）","鰻魚飯","q","你的清單；需一個月前訂位。從大濠公園駅搭空港線到中洲川端。",G+"uZmRyaEyLxs5RBCE9"+S],
+["Mawaru Sushi Ichiba","迴轉壽司","q","長浜鮮魚市場附近（你的清單）；位置較偏，出發前用地圖確認距離與排隊情況。"],
+["博多海鮮 金木犀","海鮮","o","去年公告 12/31～1/3 無休；元旦大濠公園店家多休時，可回博多用餐。"]]}]},
+{sh:[["小倉：モンベル（mont-bell）"]],g:[
+{h:"早餐（博多站 08:30）",l:[
+["治一郎 アミュプラザ博多店","年輪蛋糕","o","アミュプラザ 1/3 通常營業。"],
+["The path coffee","咖啡","o","去年公告 12/31～1/3 無休（博多周邊）。"],
+["Fuk Coffee 祇園","咖啡","q","祇園町一帶（你的清單）；開門時間請確認。"]]},
+{h:"午餐｜小倉（12:10）",l:[
+["ぷらっとぴっと 7・8番ホーム","かしわ烏龍麵","q","JR 小倉站月台立食，招牌是かしわうどん。"],
+["資さんうどん 浅川店","烏龍麵","q","北九州在地連鎖，位於魚町。"],
+["田舎庵 小倉本店","鰻魚","q","食べログ整理的小倉鰻魚名店，建議預約。"]]},
+{h:"下午茶（小倉）",l:[
+["シロヤベーカリー 小倉店","麵包","q","小倉站步行約 2 分，招牌サニーパン。"],
+["旦過市場 小吃","市場","q","年初多家店休，1/3 請確認。"]]},
+{h:"晚餐｜回博多（19:15 後）",l:[
+["黒毛和牛（博多車站店）","燒肉","q","特上＋1.5 倍。",G+"buQ39kGCqwQ14Xyj8"+S],
+["博多海鮮 金木犀","海鮮","o","去年公告 12/31～1/3 無休。"],
+["麺や兼虎 博多デイトス店","拉麵","q","1/3 營業與打烊時間請確認。"],
+["肉屋肉一 博多店","燒肉","q","博多站南側（你的清單）；建議先訂位。"]]}]},
+{sh:[["太宰府：Beams"],["太宰府天滿宮、天開稻荷神社（大御守可愛）"]],g:[
+{h:"午餐・點心｜太宰府表參道（09:00–12:30）",l:[
+["梅枝餅 かさの家","和菓子","q","表參道名物。",G+"kyMPH2huE2vAw698"+S],
+["天山 太宰府ぷりん店","布丁","q","你的筆記：超好吃布丁。",G+"EgfEGpnA9Lhgxjdz6"+S],
+["抹茶拿鐵冰淇淋","冰淇淋","q","你的清單。",G+"3sHxSoRA9zfGm4HdA"+S],
+["星巴克 太宰府天滿宮表參道店","咖啡","q","你的筆記有列星巴克。"],
+["寿庵 寺田屋","和菓子・喫茶","q","你的清單；參道最靠近天滿宮的梅枝餅店，內有喫茶與庭院座位；一般 9:00–17:30（內用到 17:00），年始營業請確認。"],
+["一蘭 太宰府參道店（合格拉麵）","豚骨拉麵","q","你指定的午餐；五角形「合格碗」此店限定、麵條長 59 cm。10:00–18:00（LO 17:45），只收現金，西鐵太宰府站步行 1 分鐘；官方寫全年無休，但可能臨時調整。","","一蘭 太宰府参道店"]]},
+{h:"晚餐｜LaLaport（18:00 前後）",l:[
+["ららぽーと福岡 館內餐廳","美食街","q","鋼彈秀前後人潮多，建議提早。"],
+["黒毛和牛（博多車站店）","燒肉","q","備案：回博多再吃。",G+"buQ39kGCqwQ14Xyj8"+S]]}]},
+{g:[{h:"早餐（08:30 前）",l:[
+["福岡空港 國際線航廈 餐廳","機場","q","08:45 抵達後可在航廈用餐。"]]}]}];
+function meals(r){if(!r)return "";
+ var h='<h2>Day '+(cur+1)+'｜'+D[cur].d+'（'+D[cur].w+'）餐廳推薦</h2><p class="dnote">狀態標籤依去年（2025–26）或更早的公告整理，2026–27 年多半尚未公布，出發前請再確認。</p>';
+ if(r.sh)h+='<div class="shop">逛街清單：'+r.sh.map(function(s){return s[1]?'<a class="pl" target="_blank" rel="noopener" href="'+esc(s[1])+'">'+esc(s[0])+'</a>':'<span class="pl">'+esc(s[0])+'</span>'}).join("")+'</div>';
+ r.g.forEach(function(g){h+='<article class="item"><h3>'+esc(g.h)+'</h3>';
+  g.l.forEach(function(e){h+='<div class="seg"><div><span class="tag" style="--c:'+ST[e[2]][1]+'">'+ST[e[2]][0]+'</span><span class="alt">'+esc(e[1])+'</span></div><div class="route">'+esc(e[0])+'</div><div class="meta">'+esc(e[3])+'</div><a class="go" target="_blank" rel="noopener" href="'+esc(e[4]||place(e[0]+" 福岡"))+'">在 Google Maps 開啟</a></div>'});
+  h+='</article>'});
+ return h}
+var view="plan",mf="all";
+var FAM=[["all","全部"],["noodle","麵類"],["meat","燒肉・肉類"],["sea","海鮮・鰻魚"],["sweet","甜點・咖啡"],["other","其他"]];
+function fam(t){return /麵包|甜|蛋糕|咖啡|布丁|冰淇淋|菓|烘焙/.test(t)?"sweet":/麵/.test(t)?"noodle":/肉|牛|豬|壽喜/.test(t)?"meat":/鰻|海鮮|壽司|天婦羅/.test(t)?"sea":"other"}
+var AR=[["小倉","小倉"],["太宰府","太宰府"],["柳川","柳川"],["LaLaport","LaLaport 福岡"],["大濠","大濠・百道・福岡塔"],["福岡塔","大濠・百道・福岡塔"],["天神","天神・藥院・大名"],["藥院","天神・藥院・大名"],["大名","天神・藥院・大名"],["博多","博多・祇園・櫛田"],["吳服町","博多・祇園・櫛田"],["宵夜","博多・祇園・櫛田"]];
+var OV=[["MARK IS","大濠・百道・福岡塔"],["Unagi","中洲・長浜"],["Mawaru","中洲・長浜"],["金木犀","博多・祇園・櫛田"],["博多車站店","博多・祇園・櫛田"],["福岡空港","福岡機場"],["いとおかし","六本松"],["壽喜燒","博多・祇園・櫛田"],["一幸舍","博多・祇園・櫛田"],["一蘭 總本店","中洲・長浜"],["八十八","博多・祇園・櫛田"],["暖暮","中洲・長浜"],["華味鳥","中洲・長浜"],["大濠","大濠・百道・福岡塔"],["BOSS E","大濠・百道・福岡塔"],["四代目菊川","中洲・長浜"]];
+function area(h){for(var i=0;i<AR.length;i++)if(h.indexOf(AR[i][0])>=0)return AR[i][1];return "其他"}
+function row(x){var e=x.e;return '<div class="row"><div class="rt"><b>'+esc(e[0])+'</b><a class="mp" target="_blank" rel="noopener" href="'+esc(e[4]||place(e[0]+" 福岡"))+'">地圖 ↗</a></div><div class="rg"><span class="tag" style="--c:'+ST[e[2]][1]+'">'+ST[e[2]][0]+'</span><span class="alt">'+esc(e[1])+'</span><span class="alt">'+esc(x.s)+'</span></div><div class="meta">'+esc(e[3])+'</div></div>'}
+function food(r){if(!r)return "";var items=[];
+ r.g.forEach(function(g){var sl=g.h.split(/[｜（]/)[0];g.l.forEach(function(e){var a=null;for(var i=0;i<OV.length;i++)if(e[0].indexOf(OV[i][0])>=0){a=OV[i][1];break}items.push({e:e,s:sl,a:a||area(g.h),f:fam(e[1])})})});
+ var h='<h2>Day '+(cur+1)+'｜'+D[cur].d+'（'+D[cur].w+'）餐廳推薦</h2><p class="dnote">狀態標籤依去年（2025–26）或更早的公告整理，2026–27 年多半尚未公布，出發前請再確認。</p>';
+ h+='<div class="filters">'+FAM.map(function(f){return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(mf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>';
+ if(r.sh)h+='<div class="shop">逛街清單：'+r.sh.map(function(s){return s[1]?'<a class="pl" target="_blank" rel="noopener" href="'+esc(s[1])+'">'+esc(s[0])+'</a>':'<span class="pl">'+esc(s[0])+'</span>'}).join("")+'</div>';
+ var order=[],by={};
+ items.forEach(function(x){if(mf!=="all"&&x.f!==mf)return;if(!by[x.a]){by[x.a]=[];order.push(x.a)}by[x.a].push(x)});
+ if(!order.length)h+='<p class="dnote">這一天沒有這個類型的店。</p>';
+ order.forEach(function(a){h+='<details class="area" open><summary>📍 '+esc(a)+' <small>'+by[a].length+' 間（點標題可收合）</small></summary><div class="rows">'+by[a].map(row).join("")+'</div></details>'});
+ return h}
+// 1/1 與 1/2 行程對調：Day 2 = 福岡市區，Day 3 = 高千穗・阿蘇
+(function(){var a=D[1],b=D[2],t=a.t,i=a.it;a.t=b.t;a.it=b.it;b.t=t;b.it=i;var r=R[1];R[1]=R[2];R[2]=r})();
+// 1/1 新行程（覆蓋對調後的舊內容）
+D[1].t="六本松早餐 → 大濠公園 → MARK IS → 福岡塔（巨蛋點燈可選）→ 晚餐";
+D[1].it=[
+{t:"08:30–10:00",h:"早餐：六本松 炉端ノいとおかし",n:"完全預約制，一般營業日 8:00–14:00；國定假日休，1/1 極可能休息，請先確認或預約。若休息，改去博多站早餐（餐廳頁有備案）。",p:["炉端ノいとおかし 六本松"],s:[
+{f:H,t:"博多駅",k:"wk",d:"約 8–10 分鐘"},
+{f:"博多駅",t:"六本松駅",k:"ic",d:"福岡地鐵七隈線，約 15–20 分鐘（以 Google 為準）"},
+{f:"六本松駅",t:"炉端ノいとおかし 六本松",k:"wk",d:"步行約 5 分鐘"}]},
+{t:"10:00–11:30",h:"大濠公園散步",n:"繞湖一圈約 2 公里；想喝咖啡可去星巴克 福岡大濠公園店。",p:["スターバックス 福岡大濠公園店"],s:[
+{f:"炉端ノいとおかし 六本松",t:"大濠公園",k:"wk",d:"步行約 20 分鐘（以 Google 為準）；想省體力可改搭公車"}]},
+{t:"11:30–16:30",h:"MARK IS 福岡百道＋午餐＋逛街",n:"元旦營業時間請先確認（館內店家時間各自不同）。",p:["MARK IS 福岡ももち"],s:[
+{f:"大濠公園",t:"MARK IS 福岡ももち",k:"ic",d:"西鐵公車（往福岡塔／百道方向）＋步行，約 20–30 分鐘；請依 Google 實際路線，元旦可能為假日班次"}]},
+{t:"17:00–18:00",h:"（可選）福岡巨蛋＋BOSS E・ZO 冬季點燈",n:"WINTER LIGHT FANTASY ILLUMINATION：2026/11/18～2027/1/11 每天 17:00–22:00，免費；17:30 不是固定時間，晚一點去也看得到。",p:["みずほPayPayドーム福岡"],s:[
+{f:"MARK IS 福岡ももち",t:"みずほPayPayドーム福岡",k:"wk",d:"步行約 10 分鐘（以 Google 為準）"}]},
+{t:"18:00–19:30",h:"福岡塔（門票 ¥1,000）",n:"以夜景為主（1/1 日落約 17:30）；營業與最後入場時間請先確認。若跳過巨蛋，可 16:30 直接來看夕陽＋夜景。",p:["福岡タワー"],s:[
+{f:"みずほPayPayドーム福岡",t:"福岡タワー",k:"wk",d:"步行約 10–15 分鐘（以 Google 為準）"}]},
+{t:"19:30–21:00",h:"晚餐：燒肉上（藥院，未訂位）或回中洲／博多",n:"燒肉上沒有預約：建議當天下午再打電話或線上試訂，或直接現場候補；元旦多數店休，備案：一蘭總本店（中洲，24 小時）、博多 焼肉 八十八、博多海鮮 金木犀；詳見「餐廳推薦」。",s:[
+{f:"福岡タワー",t:"中洲川端駅",k:"ic",d:"西鐵公車或地鐵（西新駅／唐人町駅 空港線），約 25–35 分鐘；依 Google 路線"},
+{f:"福岡タワー",t:"薬院駅",k:"ic",d:"去燒肉上：西鐵公車或空港線轉乘，約 30–45 分鐘（依 Google 路線）"},
+{f:"福岡タワー",t:"博多駅",k:"ic",alt:1,d:"想回博多用餐（八十八、金木犀）：西鐵公車或空港線，約 25–35 分鐘"}]}];
+D[1].it.shift();
+D[1].t="大濠公園 → MARK IS → 福岡塔（巨蛋點燈可選）→ 晚餐";
+D[1].it[0].t="09:30–11:30";D[1].it[0].h="大濠公園散步＋早餐";
+D[1].it[0].n="繞湖一圈約 2 公里；早餐可吃 Mister Donut 大濠店或 &LOCALS 大濠公園（餐廳頁有排隊與建議時間）。";
+D[1].it[0].p=["Mister Donut 大濠店","&LOCALS 大濠公園"];
+D[1].it[0].s=[{f:H,t:"博多駅",k:"wk",d:"約 8–10 分鐘"},{f:"博多駅",t:"大濠公園駅",k:"ic",d:"福岡地鐵空港線，約 8–10 分鐘"}];
+// 1/1 改版：teamLab Forest → MARK IS → 福岡塔＋巨蛋點燈
+var _d=D[1].it[4],_o=D[1].it[0];_o.t="09:30–11:00";
+D[1].it=[_o,
+{t:"11:00–13:30",h:"teamLab Forest 福岡（BOSS E・ZO 5F）＋午餐",n:"成人 ¥2,400；營業約 11:00–19:00，元旦營業與是否需預約請以官網為準。建議穿球鞋，高跟鞋或涼鞋會有玩不到的區域。午餐可吃同棟 3F 美食街。沒有興趣或時間不夠，直接跳到 MARK IS。",p:["チームラボフォレスト 福岡"],s:[
+{f:"大濠公園駅",t:"唐人町駅",k:"ic",d:"福岡地鐵空港線 1 站"},
+{f:"唐人町駅",t:"チームラボフォレスト 福岡",k:"wk",d:"步行約 15 分鐘；也可改搭西鐵公車到「みずほPayPayドーム前」再步行"}]},
+{t:"13:30–16:30",h:"MARK IS 福岡百道逛街（看時間）",n:"元旦營業時間請先確認（館內店家時間各自不同）。時間不夠可縮短或跳過。",p:["MARK IS 福岡ももち"],s:[
+{f:"チームラボフォレスト 福岡",t:"MARK IS 福岡ももち",k:"wk",d:"步行約 10 分鐘（以 Google 為準）"}]},
+{t:"16:30–19:30",h:"福岡塔看夕陽或夜景＋巨蛋點燈",n:"1/1 日落約 17:30。想看夕陽：16:30–17:00 前到塔；只想看夜景：先看點燈再上塔。冬季點燈 17:00–22:00，免費。塔門票 ¥1,000（營業與最後入場請先確認）。",p:["福岡タワー","みずほPayPayドーム福岡"],s:[
+{f:"MARK IS 福岡ももち",t:"福岡タワー",k:"wk",d:"步行約 10 分鐘"},
+{f:"福岡タワー",t:"みずほPayPayドーム福岡",k:"wk",alt:1,d:"步行約 10–15 分鐘，看冬季點燈（可選）"}]},
+_d];
+D[1].t="大濠公園早餐 → teamLab Forest → MARK IS → 福岡塔＋巨蛋點燈 → 晚餐";
+function tk(x){var s={};x.it.forEach(function(i){(i.s||[]).forEach(function(g){if(g.k!=="wk")s[g.k]=1})});var a=Object.keys(s);return a.length?'<br>今日票券：'+a.map(tag).join(""):''}
+// 定位與推薦：區域中心座標為近似值，用於估算距離（非精確）
+var AC={"博多・祇園・櫛田":[33.5898,130.4207],"天神・藥院・大名":[33.5880,130.3990],"中洲・長浜":[33.5925,130.3960],"大濠・百道・福岡塔":[33.5880,130.3650],"福岡機場":[33.5859,130.4507],"LaLaport 福岡":[33.5700,130.4360],"太宰府":[33.5195,130.5350],"柳川":[33.1640,130.4090],"小倉":[33.8861,130.8826],"六本松":[33.5810,130.3840]};
+var me=null,locMsg="",slotSel="auto";
+var SL={b:"早餐",l:"午餐",t:"下午茶／點心",d:"晚餐",n:"宵夜"};
+function hav(a,b){var r=Math.PI/180,p=(b[0]-a[0])*r,q=(b[1]-a[1])*r,x=Math.sin(p/2)*Math.sin(p/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(q/2)*Math.sin(q/2);return 12742*Math.asin(Math.sqrt(x))}
+function dist(k){return k<0.5?"500 m 內":k<10?"約 "+k.toFixed(1)+" km":"約 "+Math.round(k)+" km"}
+function slots(s){var o="";if(/早餐/.test(s))o+="b";if(/午餐/.test(s))o+="l";if(/下午茶|點心|咖啡/.test(s))o+="t";if(/晚餐/.test(s))o+="d";if(/宵夜/.test(s))o+="n";return o||"l"}
+function nowSlot(){var h=(new Date().getUTCHours()+9)%24;return h<10?"b":h<14?"l":h<17?"t":h<21?"d":"n"}
+function locate(){if(!navigator.geolocation){locMsg="此瀏覽器不支援定位，請改用手動選區域。";render();return}
+ locMsg="定位中…";render();
+ navigator.geolocation.getCurrentPosition(function(p){me={lat:p.coords.latitude,lng:p.coords.longitude,src:"gps"};locMsg="";render()},function(){me=null;locMsg="無法取得定位（可能被瀏覽器或頁面權限擋住），請改用右邊的「選擇所在區域」。";render()},{timeout:10000,maximumAge:60000})}
+function row(x){var e=x.e,q=e[5]&&e[5]!=="@"?e[5]:e[0]+" 福岡";return '<div class="row"><div class="rt"><b>'+esc(e[0])+'</b><span><a class="mp" target="_blank" rel="noopener" href="'+esc(e[4]||place(q))+'">地圖 ↗</a>　<a class="mp" target="_blank" rel="noopener" href="'+(e[5]==="@"?esc(e[4]):esc("https://www.google.com/maps/dir/?"+new URLSearchParams({api:"1",destination:q}).toString()))+'">導航 ↗</a></span></div><div class="rg"><span class="tag" style="--c:'+ST[e[2]][1]+'">'+ST[e[2]][0]+'</span><span class="alt">'+esc(e[1])+'</span><span class="alt">'+esc(x.s)+'</span>'+(x.km!=null?'<span class="alt">📍 '+dist(x.km)+'</span>':'')+'</div>'+qline(e[0])+'<div class="meta">'+esc(e[3])+'</div>'+noteBox(nk("r|"+e[0]))+'</div>'}
+function food(r){if(!r)return "";var items=[];
+ r.g.forEach(function(g){var sl=g.h.split(/[｜（]/)[0];g.l.forEach(function(e){var a=null;for(var i=0;i<OV.length;i++)if(e[0].indexOf(OV[i][0])>=0){a=OV[i][1];break}items.push({e:e,s:sl,a:a||area(g.h),f:fam(e[1])})})});
+ var info=locMsg,use=false,sl=slotSel==="auto"?nowSlot():slotSel;
+ if(me&&me.src==="gps"){var nd=1e9,na="";for(var k in AC){var d=hav([me.lat,me.lng],AC[k]);if(d<nd){nd=d;na=k}}me.far=nd>30;me.near=na;if(me.far)info="你目前距離福岡各區域約 "+Math.round(nd)+" km，出發後才有參考價值；現在可用「選擇所在區域」試玩。"}
+ if(me&&!me.far){use=true;if(!info)info=(me.src==="gps"?"已定位，最近區域：「"+me.near+"」。":"目前設定在「"+me.name+"」。")+"推薦依「"+SL[sl]+"」時段、距離與營業狀態排序；距離為各區域中心估算，非精確值，要看真實距離請按「導航」。"}
+ if(!me&&!info)info="按「用我的位置」或選擇所在區域，就會顯示距離並推薦 3 間。";
+ items.forEach(function(x){x.km=use&&AC[x.a]?hav([me.lat,me.lng],AC[x.a]):null});
+ var h='<h2>Day '+(cur+1)+'｜'+D[cur].d+'（'+D[cur].w+'）餐廳推薦</h2><p class="dnote">狀態標籤依去年（2025–26）或更早的公告整理，2026–27 年多半尚未公布，出發前請再確認。</p>';
+ h+='<div class="loc"><button class="chip" data-gps="1">📍 用我的位置</button><select id="areaSel" aria-label="選擇所在區域"><option value="">或選擇所在區域</option>'+Object.keys(AC).map(function(k){return '<option'+(me&&me.src==="area"&&me.name===k?' selected':'')+'>'+k+'</option>'}).join("")+'</select><select id="slotSel" aria-label="餐別"><option value="auto">餐別：依現在時間</option>'+Object.keys(SL).map(function(k){return '<option value="'+k+'"'+(slotSel===k?' selected':'')+'>'+SL[k]+'</option>'}).join("")+'</select></div><div class="meta" id="locInfo">'+esc(info)+'</div>';
+ if(use){var rec=items.filter(function(x){return x.e[2]!=="x"&&x.km!=null&&(mf==="all"||x.f===mf)}).map(function(x){x.sc=x.km+(slots(x.s).indexOf(sl)>=0?0:2)+(x.e[2]==="o"?-0.3:0);return x}).sort(function(a,b){return a.sc-b.sc}).slice(0,3);
+  if(rec.length)h+='<div class="rec"><b>⭐ 現在最適合的 '+rec.length+' 間（'+SL[sl]+'・離你較近・排除休息）</b><div class="rows">'+rec.map(row).join("")+'</div></div>'}
+ h+='<div class="filters">'+FAM.map(function(f){return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(mf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>';
+ if(r.sh)h+='<div class="shop">逛街清單：'+r.sh.map(function(s){return s[1]?'<a class="pl" target="_blank" rel="noopener" href="'+esc(s[1])+'">'+esc(s[0])+'</a>':'<span class="pl">'+esc(s[0])+'</span>'}).join("")+'</div>';
+ var order=[],by={};
+ items.forEach(function(x){if(mf!=="all"&&x.f!==mf)return;if(!by[x.a]){by[x.a]=[];order.push(x.a)}by[x.a].push(x)});
+ if(use)order.sort(function(a,b){return hav([me.lat,me.lng],AC[a]||[0,0])-hav([me.lat,me.lng],AC[b]||[0,0])});
+ if(!order.length)h+='<p class="dnote">這一天沒有這個類型的店。</p>';
+ order.forEach(function(a){h+='<details class="area" open><summary>📍 '+esc(a)+' <small>'+by[a].length+' 間（點標題可收合）</small></summary><div class="rows">'+by[a].map(row).join("")+'</div></details>'});
+ return h}
+// 深夜備選池：[店名,類型,狀態,備註,連結,搜尋字,區域]
+var P=[
+["博多一口餃子 寶雲亭","餃子","q","營業至 2AM（你的清單）；有多家分店，請在地圖確認位置。","","博多一口餃子 宝雲亭","博多・祇園・櫛田"],
+["博多拉麵 暖暮（中洲）","拉麵","q","營業至 4AM（你的清單）。","","博多ラーメン 暖暮 中洲","中洲・長浜"],
+["博多烏龍麵 牧のうどん（博多）","烏龍麵","q","營業至 23:30（你的清單）。","","牧のうどん 博多駅","博多・祇園・櫛田"],
+["博多拉麵 長濱（祇園）","拉麵","q","營業至 2AM（你的清單）。","","博多拉麵 長濱 祇園","博多・祇園・櫛田"],
+["博多一口餃子 旭軒（博多站）","餃子","q","營業至 2AM（你的清單）。","","旭軒 博多駅 餃子","博多・祇園・櫛田"],
+["博多牛腸鍋 大山（博多站）","牛腸鍋","q","營業至 23:30（你的清單）。","","もつ鍋 大山 博多駅","博多・祇園・櫛田"],
+["元祖長濱屋（長濱）","拉麵","q","24 小時營業（你的清單）。","","元祖長浜屋","中洲・長浜"],
+["博多水炊鍋 華味鳥（中洲）","水炊鍋","q","營業至 24:00（你的清單）；年末年始請查官網公告。","","博多華味鳥 中洲","中洲・長浜"],
+["ShinShin 拉麵 天神本店","拉麵","q","營業至 3AM（你的清單）。","","ShinShin 天神本店","天神・藥院・大名"],
+["中洲屋台街（多間）","屋台","q","營業至 2AM（你的清單）；各攤營業時間不同。","","中洲屋台街","中洲・長浜"],
+["博多海鮮丼 喜水丸（天神）","海鮮丼","q","營業至 1AM（你的清單）。","","博多海鮮丼 喜水丸 天神","天神・藥院・大名"],
+["博多拉麵秀（天神）","拉麵","q","營業至 2AM（你的清單）。","","博多拉麵秀 天神","天神・藥院・大名"],
+["一蘭 總本店（中洲）","拉麵","q","24 小時營業（你的清單）。","","一蘭 総本店 中洲","中洲・長浜"],
+["博多串燒 八兵衛（天神）","肉類串燒","q","營業至 23:30（你的清單）。","","博多串焼き 八兵衛 天神","天神・藥院・大名"],
+["博多拉麵 一雙（博多站）","拉麵","q","營業至 2AM（你的清單）。","","博多ラーメン 一双 博多駅","博多・祇園・櫛田"],
+["天神屋台（多間）","屋台","q","營業至 1AM（你的清單）；各攤營業時間不同。","","天神 屋台","天神・藥院・大名"],
+["博多一幸舍 博多本店","拉麵","q","你的清單：營業至 2AM；年始舊公告 1/1 休、1/2 起縮短營業（約 11:00–16:00），請確認。","","博多一幸舎 本店","博多・祇園・櫛田"],
+["博多燒鳥 屋（警固）","燒鳥（雞肉）","q","營業至 24:00（你的清單）。","","博多焼鳥 屋 警固","天神・藥院・大名"]];
+function foodP(r){var h=food(r),use=me&&!me.far,sl=slotSel==="auto"?nowSlot():slotSel;
+ var L=P.map(function(p){return {e:p,s:p[6].split("・")[0]+"・深夜備選",a:p[6],f:fam(p[1]),km:use&&AC[p[6]]?hav([me.lat,me.lng],AC[p[6]]):null}}).filter(function(x){return mf==="all"||x.f===mf});
+ if(use)L.sort(function(a,b){return a.km-b.km});
+ return h+'<details class="area"'+(sl==="n"?' open':'')+'><summary>🌙 深夜備選（營業到半夜） <small>'+L.length+' 間（點標題展開）</small></summary><div class="meta">營業時間是你清單上的收店時間；跨年與元旦期間可能縮短，請確認。'+(use?'已依距離由近到遠排序。':'')+'</div><div class="rows">'+L.map(row).join("")+'</div></details>'}
+function segHTML(s){return '<div class="seg"><div>'+tag(s.k)+(s.alt?'<span class="alt">備案</span>':'')+'</div><div class="route"><span>'+esc(s.f)+'</span><i>→</i><span>'+esc(s.t)+'</span></div><div class="meta">'+esc(s.d)+'</div><a class="go" target="_blank" rel="noopener" href="'+esc(nav(s))+'">Google Maps 導航</a></div>'}
+function planB(b){var h='<details class="planb"><summary>🔄 Plan B：'+esc(b.h)+'</summary><div class="note">'+b.r.map(function(t){return '• '+esc(t)}).join('<br>')+'</div>';
+ b.it.forEach(function(it){h+='<article class="item"><div class="time">'+it.t+'</div><h3>'+esc(it.h)+'</h3>'+(it.n?'<div class="note">'+esc(it.n)+'</div>':'');
+  if(it.p)h+='<div class="places">'+it.p.map(function(q){return '<a class="pl" target="_blank" rel="noopener" href="'+esc(place(q))+'">'+esc(q)+'</a>'}).join("")+'</div>';
+  (it.s||[]).forEach(function(s){h+=segHTML(s)});h+='</article>'});
+ return h+'</details>'}
+// 排隊／訂位標記：b=需訂位、w=可能排隊、n=不用訂／免排隊；（推測）=依店型推估，非查證
+var QT={
+"焼肉 上":["b","需訂位（你的筆記）；1/1 未預約→當天下午先試訂或候補・建議 17:30 前到（推測）"],
+"菊川":["b","已訂位 17:15・請提前 10 分鐘到"],
+"Unagi":["b","一個月前訂位（你的筆記）・訂位時選開門後第一輪時段（推測）"],
+"いしヰ":["n","10 點左右到不用排隊（你的筆記）・建議 10:00–10:30 到"],
+"葉隱":["w","11:00 開門（你的筆記）・建議開門前 15 分鐘到（推測）・只收現金"],
+"黒毛和牛":["w","博多車站店人較多，天神店較少人（你的筆記）・建議開門前到"],
+"八十八":["b","晚餐建議訂位（推測）・17:30–18:00 入席"],
+"金木犀":["b","晚餐建議訂位（推測）・17:30–18:00 入席"],
+"一蘭 太宰府":["w","新年常排長隊（2023 年遊記提到常有行列）・官方 10:00 開門，建議 11:00 前到避開午餐尖峰・只收現金"],
+"一蘭":["w","常需排隊（推測）・避開 12:00、19:00 尖峰；總本店 24 小時，深夜較少人（推測）"],
+"梅山鉄平食堂":["w","午餐常排隊（Tabelog 評論：平日 12 點後排到第 4 組）・建議開門前 10–15 分鐘到"],
+"寿庵":["n","不可預約（Tabelog）・9:00–17:30 營業，建議 10:00 前到避開人潮（推測）"],
+"Mister Donut":["n","連鎖店不用訂位（推測）・建議 9:00–10:00 到"],
+"&LOCALS":["w","人氣咖啡店，假日尖峰可能排隊（推測）・建議 9:00 前或 15:00 後"],
+"房家":["b","燒肉晚餐建議提前 1 週訂位（推測）・17:30–18:00 入席"],
+"ホルモン博多春吉":["b","大衆酒場晚餐建議提前 3–7 天訂位（推測）・17:30–18:00 入席"],
+"Angus":["w","午晚餐尖峰可能排隊（推測）・建議開門前到"],
+"めんくいや":["w","拉麵店尖峰可能排隊（推測）・建議 11:00 前或 14:00 後"]};
+function qt(n){for(var k in QT)if(n.indexOf(k)>=0)return QT[k];return null}
+function qline(n){var q=qt(n);return q?'<div class="qt qt-'+q[0]+'">🕒 '+esc(q[1])+'</div>':''}
+// 你新增的候選（尚未排日）：[店名,類型,狀態,備註,連結,搜尋字,區域]
+var P2=[
+["Angus 天神店","牛肉料理（待確認）","q","你的清單；天神。天神逛街日（Day 1）順路。","","アンガス天神店","天神・藥院・大名"],
+["めんくいや 薬院本店","麵（待確認）","q","你的清單；薬院。Day 1 薬院晚餐前後順路。","","めんくいや 薬院本店","天神・藥院・大名"],
+["梅山鉄平食堂 渡辺通本店","海鮮定食","q","你的清單；九州近海魚定食，約 40–50 種。國定假日休不休請確認（同名博多店週三與國定假日休）。","","梅山鉄平食堂 渡辺通本店","天神・藥院・大名"],
+["大衆酒場 ホルモン博多春吉","燒肉","q","你的清單；春吉（中洲與天神南之間），和牛焼肉大衆酒場。","","和牛焼肉大衆酒場 ホルモン博多春吉","中洲・長浜"],
+["房家 福岡ワンビル店","燒肉","q","你的清單；和牛一頭燒肉，天神福岡 ONE BUILDING。","","房家 福岡ワンビル店","天神・藥院・大名"],
+["サンデリー 渡邊通店","輕食（待確認）","q","你的清單；渡邊通。","","サンデリー 渡邊通店","天神・藥院・大名"],
+["Imonne Hakata いもんね博多店","甜點（待確認）","q","你的清單；博多。","","いもんね博多店","博多・祇園・櫛田"],
+["Kohakunotsuki 琥珀の月","咖啡甜點（待確認）","q","你的清單；位置與營業資訊我沒有查到，請點地圖確認。","","琥珀の月 福岡","其他"],
+["だしいなり 海木","稻荷壽司","q","你的清單；位置與營業資訊我沒有查到，請點地圖確認。","","だしいなり 海木","其他"]];
+function foodQ(r){var h=foodP(r),use=me&&!me.far;
+ var L=P2.map(function(p){return {e:p,s:p[6],a:p[6],f:fam(p[1]),km:use&&AC[p[6]]?hav([me.lat,me.lng],AC[p[6]]):null}}).filter(function(x){return mf==="all"||x.f===mf});
+ if(use)L.sort(function(a,b){return (a.km==null?99:a.km)-(b.km==null?99:b.km)});
+ return h+'<details class="area"><summary>📌 你新增的候選（尚未排日） <small>'+L.length+' 間（點標題展開）</small></summary><div class="meta">這些店還沒排進特定一天，順路時可以插入；新年營業請另外確認。</div><div class="rows">'+L.map(row).join("")+'</div></details>'}
+var MODE={wk:"walking",tx:"driving",fr:"driving"};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nav(s){if(s.u)return s.u;var p=new URLSearchParams({api:"1",origin:s.f,destination:s.t,travelmode:MODE[s.k]||"transit"});
+ if(s.v)p.set("waypoints",s.v.join("|"));return "https://www.google.com/maps/dir/?"+p.toString()}
+function place(q){return "https://www.google.com/maps/search/?"+new URLSearchParams({api:"1",query:q}).toString()}
+function tag(k){return '<span class="tag" style="--c:'+K[k][1]+'">'+K[k][0]+'</span>'}
+
+
+
+var cur=0,flt=null;
+var dayEl=document.getElementById("day"),daysEl=document.getElementById("days"),fEl=document.getElementById("filters");
+daysEl.innerHTML=D.map(function(x,i){return '<button role="tab" data-i="'+i+'">Day '+(i+1)+'<small>'+x.d+'（'+x.w+'）</small></button>'}).join("");
+fEl.insertAdjacentHTML("beforeend",Object.keys(K).map(function(k){return '<button class="chip" data-k="'+k+'" aria-pressed="false" style="--c:'+K[k][1]+'">'+K[k][0]+'</button>'}).join(""));
+
+function render(){
+ var x=D[cur];
+ [].forEach.call(daysEl.children,function(b,i){b.setAttribute("aria-selected",i===cur)});
+ [].forEach.call(fEl.querySelectorAll(".chip"),function(b){b.setAttribute("aria-pressed",b.dataset.k===flt)});
+ var h='<h2>Day '+(cur+1)+'｜'+x.d+'（'+x.w+'）</h2><p class="dnote">'+x.t+tk(x)+'</p>'+(x.b?planB(x.b):'')+dayNote(x.d);
+ x.it.forEach(function(it){
+  h+='<article class="item"><div class="time">'+it.t+'</div><h3>'+esc(it.h)+'</h3>';
+  if(it.n)h+='<div class="note">'+esc(it.n)+'</div>';
+  if(it.p)h+='<div class="places">'+it.p.map(function(q){return '<a class="pl" target="_blank" rel="noopener" href="'+esc(place(q))+'">'+esc(q)+'</a>'}).join("")+'</div>';
+  (it.s||[]).forEach(function(s){
+   h+='<div class="seg'+(flt&&flt!==s.k?' dim':'')+'" data-k="'+s.k+'"><div>'+tag(s.k)+(s.alt?'<span class="alt">備案</span>':'')+'</div>'
+   +'<div class="route"><span>'+esc(s.f)+'</span><i>→</i><span>'+esc(s.t)+'</span></div>'
+   +'<div class="meta">'+esc(s.d)+'</div>'
+   +'<a class="go" target="_blank" rel="noopener" href="'+esc(nav(s))+'">Google Maps 導航</a></div>';
+  });
+  h+=noteBox(nk(x.d+"|"+it.h));
+  h+='</article>';
+ });
+ [].forEach.call(document.querySelectorAll("#views button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===view)});fEl.style.display=view==="plan"?"":"none";dayEl.innerHTML=view==="plan"?h:dayNote(x.d)+foodQ(R[cur]);
+}
+document.getElementById("views").onclick=function(e){var b=e.target.closest("button");if(!b)return;view=b.dataset.v;render();window.scrollTo({top:0})};
+daysEl.onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;render();window.scrollTo({top:0})};
+dayEl.onclick=function(e){if(e.target.closest("[data-gps]")){locate();return}var b=e.target.closest("[data-f]");if(b){mf=b.dataset.f;render()}};
+dayEl.onchange=function(e){var t=e.target;if(t.id==="areaSel"){me=t.value?{lat:AC[t.value][0],lng:AC[t.value][1],src:"area",name:t.value}:null;locMsg="";render()}else if(t.id==="slotSel"){slotSel=t.value;render()}};
+fEl.onclick=function(e){var b=e.target.closest(".chip");if(!b)return;flt=flt===b.dataset.k?null:b.dataset.k;render()};
+(function(){var n=new Date(),ds=["2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"];
+ var t=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);var i=ds.indexOf(t);if(i>=0)cur=i})();
+// ===== 便利貼／筆記：登入時同步到帳號（私人、可跨裝置），否則存在此瀏覽器 =====
+var NOTES={},OPENN={},cloud=false,dbc=null;
+try{NOTES=JSON.parse(localStorage.getItem("fk_notes")||"{}")||{}}catch(e){NOTES={}}
+function nk(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "n"+(h>>>0).toString(36)}
+function noteBox(k){var v=NOTES[k]||"";if(v||OPENN[k])return '<div class="sticky"><textarea data-nk="'+k+'" rows="2" placeholder="便利貼…">'+esc(v)+'</textarea></div>';return '<button class="addn" data-addn="'+k+'">＋ 便利貼</button>'}
+function dayNote(d){var k=nk("day|"+d);return '<div class="sticky daynote"><b>📝 這一天的筆記／待辦</b><textarea data-nk="'+k+'" rows="3" placeholder="例如：要預約的店、想買的東西、備註…">'+esc(NOTES[k]||"")+'</textarea></div>'}
+function keep(){try{localStorage.setItem("fk_notes",JSON.stringify(NOTES))}catch(e){}}
+function saveN(k,v){v=v.replace(/\s+$/,"");if(v)NOTES[k]=v;else delete NOTES[k];keep();if(dbc){dbc.doc(k).set({t:v}).catch(function(){})}}
+function sync(){var e=document.getElementById("syncinfo");if(e)e.textContent="📝 筆記只存在這個瀏覽器，換手機或清除資料就會消失"}
+dayEl.addEventListener("input",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.dataset.nk){if(t.value)NOTES[t.dataset.nk]=t.value;else delete NOTES[t.dataset.nk];keep()}});
+dayEl.addEventListener("focusout",function(e){var t=e.target;if(t.tagName==="TEXTAREA"&&t.dataset.nk)saveN(t.dataset.nk,t.value)});
+dayEl.addEventListener("click",function(e){var b=e.target.closest("[data-addn]");if(!b)return;OPENN[b.dataset.addn]=1;render();var t=dayEl.querySelector('textarea[data-nk="'+b.dataset.addn+'"]');if(t)t.focus()});
+sync();
+render();
+</script>
+</body>
+</html>
