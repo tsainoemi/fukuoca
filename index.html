@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111214">
-<title>福岡跨年 6 天 5 夜行程</title>
+<title>福岡跨年行程</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
   --note-bg: rgba(255, 214, 10, .13);
   --note-ink: #ffe27a;
   --note-ph: rgba(255, 226, 122, .45);
-  --glass: rgba(17, 18, 20, .82);
+  --glass: rgba(17, 18, 20, .86);
   --num: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
   --chev-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9fa8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --m-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
@@ -52,7 +52,7 @@
 
 /* ============ Base ============ */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-padding-top: 200px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); }
+html { scroll-padding-top: 90px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0;
   background: var(--bg);
@@ -87,7 +87,7 @@ button { font-family: inherit; }
 }
 
 /* ============ Header ============ */
-.top { padding: 28px 0 16px; }
+.top { padding: 24px 0 14px; }
 .top-in {
   max-width: 780px;
   margin: 0 auto;
@@ -97,28 +97,60 @@ button { font-family: inherit; }
   align-items: flex-start;
   gap: 16px;
 }
-.top-in > div:first-child { min-width: 0; }
-h1 {
-  font-size: clamp(30px, 8.2vw, 42px);
-  line-height: 1.06;
-  margin: 0 0 10px;
+.top-in > div:first-child { min-width: 0; flex: 1; }
+h1.editable-title {
+  display: inline-block;
+  font-size: clamp(28px, 7vw, 36px);
+  line-height: 1.1;
+  margin: 0 0 8px;
   font-weight: 700;
-  letter-spacing: -.035em;
+  letter-spacing: -.03em;
+  border-radius: 10px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border: 1px solid transparent;
+  transition: border-color .2s ease, background .2s ease;
+  cursor: text;
 }
-.sub { color: var(--mute); font-size: 13.5px; line-height: 1.55; max-width: 44ch; }
+h1.editable-title:hover {
+  border-color: var(--edge-2);
+  background: var(--fill);
+}
+h1.editable-title:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--card);
+}
+body.editing h1.editable-title {
+  border-style: dashed;
+  border-color: rgba(229, 245, 112, .5);
+}
+.sub { color: var(--mute); font-size: 13.5px; line-height: 1.6; max-width: 52ch; }
+.hotel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px dashed rgba(229, 245, 112, .45);
+  transition: opacity .2s ease;
+}
+.hotel-link:hover { opacity: .85; border-bottom-style: solid; }
+.hotel-link .ico { width: 13px; height: 13px; }
 
 .edit-toggle {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 44px;
+  min-height: 42px;
   border: 1px dashed rgba(255, 255, 255, .3);
   background: transparent;
   color: var(--ink);
   border-radius: 99px;
-  padding: 0 16px;
-  font-size: 14px;
+  padding: 0 15px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: background .2s ease, color .2s ease, transform .1s ease;
@@ -126,7 +158,7 @@ h1 {
 .edit-toggle:active { transform: scale(.96); }
 .edit-toggle[aria-pressed="true"] { background: var(--warm); border: 1px solid var(--warm); color: #111214; }
 
-/* ============ Sticky: day pills + tick-mark timeline ============ */
+/* ============ Sticky: day pills only (compact) ============ */
 .stick {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -136,7 +168,7 @@ h1 {
   backdrop-filter: saturate(160%) blur(22px);
   border-bottom: 1px solid var(--edge);
 }
-.stick-in { max-width: 780px; margin: 0 auto; padding: 10px var(--gutter) 12px; }
+.stick-in { max-width: 780px; margin: 0 auto; padding: 10px var(--gutter); }
 
 nav.days {
   display: flex;
@@ -151,9 +183,9 @@ nav.days button {
   flex: none;
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
-  min-height: 42px;
-  padding: 9px 16px;
+  gap: 5px;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 1px solid var(--edge);
   background: var(--card);
   color: var(--mute);
@@ -167,81 +199,18 @@ nav.days button {
 nav.days button:active { transform: scale(.96); }
 nav.days button b {
   font-family: var(--num);
-  font-size: 19px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-nav.days button small { font-size: 12px; font-weight: 400; color: var(--mute); font-variant-numeric: tabular-nums; }
-nav.days button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: rgba(17, 18, 20, .72); }
+nav.days button small { font-size: 11.5px; font-weight: 400; color: var(--mute); font-variant-numeric: tabular-nums; }
+nav.days button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: rgba(17, 18, 20, .75); }
 nav.days button[aria-selected="true"] b { color: var(--on-accent); }
-nav.days button[aria-selected="true"] small { color: rgba(17, 18, 20, .72); }
+nav.days button[aria-selected="true"] small { color: rgba(17, 18, 20, .75); }
 
-.scrub { margin-top: 12px; }
-.sc-read { display: flex; align-items: baseline; gap: 7px; min-height: 28px; font-family: var(--num); font-variant-numeric: tabular-nums; }
-.sr-t { font-size: 27px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
-.sr-e { font-size: 15px; font-weight: 500; color: var(--mute); letter-spacing: -.01em; }
-.sr-d { margin-left: auto; font-size: 12px; color: var(--mute); font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang TC", "Noto Sans TC", sans-serif; white-space: nowrap; }
-.sr-d b { font-family: var(--num); font-size: 19px; font-weight: 600; color: var(--ink); margin: 0 2px 0 3px; letter-spacing: -.02em; }
-.sc-bar {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  height: 30px;
-  margin-top: 10px;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.sc-bar i {
-  display: block;
-  flex: none;
-  width: 2px;
-  height: 9px;
-  border-radius: 1px;
-  background: rgba(255, 255, 255, .16);
-  transition: background .2s ease;
-}
-.sc-bar i.in { height: 100%; background: #747a84; }
-.sc-bar i.in.on { background: var(--accent); }
-.sc-mark {
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 2px;
-  height: calc(100% + 12px);
-  margin-left: -1px;
-  border-radius: 1px;
-  background: var(--ink);
-  transition: left .25s cubic-bezier(.2, .8, .3, 1);
-  pointer-events: none;
-}
-.sc-mark::after {
-  content: "";
-  position: absolute;
-  bottom: -3px;
-  left: -2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-.sc-now {
-  display: none;
-  position: absolute;
-  top: -4px;
-  bottom: 0;
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: var(--warm);
-  pointer-events: none;
-}
-.sc-now::before { content: ""; position: absolute; top: -3px; left: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--warm); }
-.sc-lab { display: flex; justify-content: space-between; margin-top: 10px; font-family: var(--num); font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
-
-/* ============ Floating bottom switcher ============ */
+/* ============ Floating bottom switcher (3 tabs) ============ */
 .views {
   position: fixed;
   left: 50%;
@@ -250,9 +219,9 @@ nav.days button[aria-selected="true"] small { color: rgba(17, 18, 20, .72); }
   z-index: 30;
   display: flex;
   gap: 4px;
-  width: min(calc(100% - 32px), 400px);
+  width: min(calc(100% - 28px), 420px);
   padding: 5px;
-  background: rgba(28, 30, 34, .84);
+  background: rgba(28, 30, 34, .88);
   -webkit-backdrop-filter: saturate(160%) blur(22px);
   backdrop-filter: saturate(160%) blur(22px);
   border: 1px solid var(--edge-2);
@@ -264,23 +233,48 @@ nav.days button[aria-selected="true"] small { color: rgba(17, 18, 20, .72); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 46px;
+  gap: 6px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--mute);
   border-radius: 99px;
-  padding: 0 12px;
-  font-size: 14.5px;
+  padding: 0 10px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background .2s ease, color .2s ease, transform .1s ease;
 }
 .views button:active { transform: scale(.97); }
 .views button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
+/* ============ Floating Jump-to-Now button (bottom-right) ============ */
+.fab-now {
+  position: fixed;
+  right: 18px;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: 28;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 245, 112, .45);
+  background: var(--accent);
+  color: var(--on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -6px rgba(0, 0, 0, .75);
+  transition: transform .15s ease, filter .2s ease, opacity .2s ease;
+}
+.fab-now:hover { filter: brightness(1.06); }
+.fab-now:active { transform: scale(.92); }
+.fab-now .ico { width: 22px; height: 22px; stroke-width: 2.2; }
+.fab-now.hidden { opacity: 0; pointer-events: none; transform: scale(.85); }
+
 /* ============ Main ============ */
-main { max-width: 780px; margin: 0 auto; padding: 4px var(--gutter) calc(130px + env(safe-area-inset-bottom, 0px)); }
+main { max-width: 780px; margin: 0 auto; padding: 4px var(--gutter) calc(140px + env(safe-area-inset-bottom, 0px)); }
 
 .edit-bar {
   display: none;
@@ -298,7 +292,7 @@ main { max-width: 780px; margin: 0 auto; padding: 4px var(--gutter) calc(130px +
 .edit-bar.show { display: flex; }
 .edit-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.toolrow { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; min-width: 0; }
+.toolrow { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; min-width: 0; }
 .quickbar { display: flex; gap: 8px; flex: none; }
 .jumplist {
   display: flex;
@@ -315,14 +309,14 @@ main { max-width: 780px; margin: 0 auto; padding: 4px var(--gutter) calc(130px +
 .qbtn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 42px;
+  gap: 6px;
+  min-height: 38px;
   border: 1px solid var(--edge);
   background: var(--card);
   color: var(--ink);
   border-radius: 99px;
-  padding: 0 16px;
-  font-size: 14px;
+  padding: 0 14px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -334,108 +328,194 @@ main { max-width: 780px; margin: 0 auto; padding: 4px var(--gutter) calc(130px +
 
 .jump-chip {
   flex: none;
-  min-height: 42px;
+  min-height: 36px;
   border: 1px solid var(--edge);
   background: var(--card);
   color: var(--mute);
   border-radius: 99px;
-  padding: 0 15px;
-  font-size: 13px;
+  padding: 0 13px;
+  font-size: 12.5px;
   white-space: nowrap;
   cursor: pointer;
   transition: background .2s ease;
 }
 .jump-chip:hover { background: var(--card-2); }
-.jump-chip b { font-family: var(--num); color: var(--ink); font-weight: 700; margin-right: 7px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.jump-chip b { font-family: var(--num); color: var(--ink); font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--mute); }
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 38px;
+  gap: 6px;
+  min-height: 36px;
   border: 1px solid var(--edge);
   background: var(--card);
   color: var(--ink);
   border-radius: 99px;
-  padding: 0 14px;
-  font-size: 13px;
+  padding: 0 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition: background .2s ease, color .2s ease, transform .1s ease;
 }
 .chip:active { transform: scale(.96); }
-.chip[data-k]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .chip[aria-pressed="true"] { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: var(--on-c); }
-.chip[data-k][aria-pressed="true"]::before { background: currentColor; }
 .chip[data-gps] { background: rgba(229, 245, 112, .12); border-color: rgba(229, 245, 112, .35); color: var(--accent); }
 
-/* ============ Day heading: big numerals ============ */
-h2.dayh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 26px 0 10px; font-weight: 600; }
-.dn { display: inline-flex; align-items: baseline; gap: 8px; }
-.dn small { font-size: 15px; font-weight: 500; color: var(--mute); }
-.dn b { font-family: var(--num); font-size: 62px; line-height: .95; font-weight: 700; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-.dd { font-size: 18px; font-weight: 500; color: var(--mute); letter-spacing: -.01em; }
+/* ============ Day heading: balanced numerals ============ */
+h2.dayh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 22px 0 8px; font-weight: 600; }
+.dn { display: inline-flex; align-items: baseline; gap: 5px; }
+.dn small { font-size: 14px; font-weight: 500; color: var(--mute); }
+.dn b { font-family: var(--num); font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.dd { font-size: 17px; font-weight: 500; color: var(--mute); letter-spacing: -.01em; }
 .dnote { font-size: 14px; color: var(--mute); margin: 0 0 14px; line-height: 1.6; }
 .today-tix { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
 
+/* ============ Flight Card ============ */
+.flight-card {
+  background: linear-gradient(145deg, #1f232b 0%, #17191f 100%);
+  border: 1px solid rgba(130, 177, 255, .24);
+  border-radius: 22px;
+  padding: 16px 18px;
+  margin: 14px 0 18px;
+  box-shadow: 0 12px 28px -18px #000;
+}
+.flight-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+.flight-title { color: #9ec5ff; font-weight: 600; }
+.flight-date { color: var(--mute); font-weight: 400; font-size: 12.5px; }
+.flight-cabin {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f48fb1;
+  background: rgba(244, 143, 177, .12);
+  border: 1px solid rgba(244, 143, 177, .28);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+.flight-route-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.flight-ep { display: flex; flex-direction: column; }
+.flight-ep.end { text-align: right; }
+.flight-time { font-family: var(--num); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.flight-code { font-size: 13px; color: var(--mute); font-weight: 600; margin-top: 2px; }
+.flight-mid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.flight-line {
+  width: 100%;
+  border-top: 1.5px dashed rgba(255, 255, 255, .28);
+  position: relative;
+}
+.flight-mid-lbl { font-size: 11.5px; color: var(--soft); }
+.flight-detail-title { font-size: 12px; font-weight: 600; color: #9ec5ff; margin-bottom: 8px; }
+.flight-detail {
+  display: flex;
+  gap: 12px;
+  padding-top: 2px;
+}
+.flight-dur-col {
+  display: flex;
+  align-items: center;
+  font-family: var(--num);
+  font-size: 12px;
+  color: var(--mute);
+  min-width: 44px;
+}
+.flight-track {
+  position: relative;
+  border-left: 2px solid #5c8df6;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+}
+.flight-stop { position: relative; }
+.flight-stop::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5c8df6;
+}
+.flight-stop strong { color: var(--ink); font-weight: 600; }
+.flight-stop span { display: block; color: var(--mute); font-size: 12px; line-height: 1.4; }
+.flight-meta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
 /* ============ Timeline & cards ============ */
-.tl { position: relative; padding-left: 30px; margin-top: 10px; }
+.tl { position: relative; padding-left: 26px; margin-top: 10px; }
 .item {
   position: relative;
   background: var(--card);
   border: 1px solid var(--edge);
-  border-radius: 26px;
-  padding: 18px 20px 16px;
+  border-radius: 22px;
+  padding: 16px 18px 14px;
   margin: 12px 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 16px 32px -22px #000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 14px 28px -22px #000;
   transition: box-shadow .25s ease, border-color .25s ease;
 }
 .tl > .item::before {
   content: "";
   position: absolute;
-  left: -30px;
-  top: 24px;
-  width: 12px;
-  height: 12px;
+  left: -26px;
+  top: 22px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--bg);
-  border: 3px solid #5a5f68;
+  border: 2.5px solid #5a5f68;
   z-index: 1;
-  transition: background .2s ease, border-color .2s ease;
 }
 .tl > .item::after {
   content: "";
   position: absolute;
-  left: -25px;
-  top: 38px;
-  bottom: -38px;
+  left: -21px;
+  top: 34px;
+  bottom: -34px;
   width: 2px;
   border-radius: 2px;
   background: var(--line);
 }
 .tl > .item:last-child::after { display: none; }
-.tl > .item.cur::before { background: var(--accent); border-color: var(--accent); }
-.tl > .item.cur { border-color: rgba(229, 245, 112, .28); }
-.item.highlight { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(229, 245, 112, .2), 0 16px 32px -22px #000; }
+.item.highlight { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(229, 245, 112, .2), 0 14px 28px -22px #000; }
 .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .time {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 6px;
+  gap: 2px 5px;
   font-family: var(--num);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.t1 { font-size: 30px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); transition: color .2s ease; }
-.t2 { font-size: 17px; font-weight: 500; letter-spacing: -.015em; color: var(--mute); }
-.item.cur .t1 { color: var(--accent); }
-.item h3 { font-size: 18px; line-height: 1.38; margin: 10px 0 4px; font-weight: 600; letter-spacing: -.012em; }
-.note { font-size: 14px; color: var(--mute); margin: 6px 0; line-height: 1.65; }
+.t1 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; color: var(--accent); }
+.t2 { font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: var(--mute); }
+.item h3 { font-size: 17px; line-height: 1.38; margin: 8px 0 4px; font-weight: 600; letter-spacing: -.012em; }
+.note { font-size: 13.5px; color: var(--mute); margin: 6px 0; line-height: 1.6; }
 
 .card-tools { display: none; gap: 6px; flex: none; }
 body.editing .card-tools { display: inline-flex; }
@@ -443,15 +523,15 @@ body.editing .card-tools { display: inline-flex; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-width: 38px;
-  height: 38px;
+  gap: 4px;
+  min-width: 34px;
+  height: 34px;
   border: 1px dashed rgba(255, 255, 255, .3);
   background: transparent;
   color: var(--ink);
   border-radius: 99px;
-  padding: 0 12px;
-  font-size: 13px;
+  padding: 0 10px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -461,39 +541,39 @@ body.editing .card-tools { display: inline-flex; }
 .add-card-btn {
   display: none;
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
   border: 1.5px dashed rgba(229, 245, 112, .45);
   background: rgba(229, 245, 112, .06);
   color: var(--accent);
-  border-radius: 24px;
-  padding: 14px;
-  margin: 14px 0;
-  font-size: 15px;
+  border-radius: 20px;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
 }
 body.editing .add-card-btn { display: block; }
 
-.places { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.places { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .pl {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  font-size: 13px;
+  gap: 5px;
+  min-height: 32px;
+  font-size: 12.5px;
   font-weight: 500;
   background: var(--fill);
   border: 1px solid var(--edge);
   border-radius: 99px;
-  padding: 0 13px;
+  padding: 0 12px;
   color: var(--soft);
   text-decoration: none;
   transition: background .2s ease, color .2s ease;
 }
 .pl::before {
   content: "";
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   background: currentColor;
   opacity: .6;
   -webkit-mask: var(--m-pin) center / contain no-repeat;
@@ -502,94 +582,126 @@ body.editing .add-card-btn { display: block; }
 .shop .pl::before { display: none; }
 a.pl:hover { background: var(--fill-2); color: var(--accent); }
 
-/* ============ Route segments ============ */
+/* ============ Route segments (compact corner icon) ============ */
 .seg {
-  margin-top: 12px;
+  position: relative;
+  margin-top: 10px;
   background: var(--card-2);
   border: 1px solid var(--edge);
-  border-radius: 20px;
-  padding: 14px 16px 16px;
-  transition: opacity .15s ease;
+  border-radius: 18px;
+  padding: 12px 52px 13px 14px;
 }
-.seg.dim { opacity: .25; }
 .seg-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.route { display: flex; flex-direction: column; align-items: flex-start; margin-top: 12px; font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
-.route span { position: relative; padding-left: 22px; }
+.route { display: flex; flex-direction: column; align-items: flex-start; margin-top: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.route span { position: relative; padding-left: 20px; }
 .route span::before {
   content: "";
   position: absolute;
   left: 0;
-  top: .5em;
-  width: 10px;
-  height: 10px;
+  top: .45em;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   border: 2px solid var(--c, var(--mute));
   background: var(--card-2);
 }
 .route span:last-child::before { background: var(--c, var(--mute)); }
-.route i { display: block; font-size: 0; width: 2px; height: 14px; margin: 2px 0 2px 4px; border-radius: 1px; background: var(--edge-2); }
-.meta { font-size: 13.5px; color: var(--mute); margin: 8px 0 0; line-height: 1.6; }
+.route i { display: block; font-size: 0; width: 2px; height: 12px; margin: 2px 0 2px 3.5px; border-radius: 1px; background: var(--edge-2); }
+.meta { font-size: 13px; color: var(--mute); margin: 6px 0 0; line-height: 1.55; }
 .tag {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  font-size: 12px;
+  min-height: 22px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--c);
   background: color-mix(in srgb, var(--c) 15%, transparent);
   border-radius: 99px;
-  padding: 0 11px;
+  padding: 0 10px;
 }
 .alt {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 24px;
-  font-size: 12px;
+  min-height: 22px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--mute);
   background: var(--fill);
   border-radius: 99px;
-  padding: 0 10px;
+  padding: 0 9px;
 }
-.alt .ico { width: 12px; height: 12px; }
-.go {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  margin-top: 14px;
+.alt .ico { width: 11px; height: 11px; }
+
+/* Small circular icon buttons on top-right corner */
+.corner-nav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  border-radius: 99px;
-  padding: 0 20px;
-  font-size: 14.5px;
-  font-weight: 700;
-  transition: transform .1s ease, filter .2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  transition: transform .12s ease, filter .2s ease;
 }
-.go:hover { filter: brightness(1.05); }
-.go:active { transform: scale(.97); }
+.corner-nav:hover { filter: brightness(1.06); }
+.corner-nav:active { transform: scale(.92); }
+.corner-nav .ico { width: 16px; height: 16px; }
+
+.corner-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  gap: 6px;
+}
+.icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--edge-2);
+  background: var(--fill);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform .12s ease, background .2s ease;
+}
+.icon-circle:hover { background: var(--fill-2); }
+.icon-circle:active { transform: scale(.92); }
+.icon-circle .ico { width: 15px; height: 15px; }
+.icon-circle.go-ico {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
 
 /* ============ Food page ============ */
-.shop { font-size: 14px; color: var(--mute); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.loc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 10px; }
+.shop { font-size: 13.5px; color: var(--mute); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.loc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 8px; }
 .loc select,
 .field select {
   -webkit-appearance: none;
   appearance: none;
   border: 1px solid var(--edge);
-  background: var(--card) var(--chev-img) no-repeat right 13px center / 14px;
+  background: var(--card) var(--chev-img) no-repeat right 12px center / 13px;
   color: var(--ink);
   border-radius: 99px;
-  min-height: 40px;
-  padding: 0 34px 0 16px;
+  min-height: 38px;
+  padding: 0 32px 0 14px;
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   max-width: 100%;
 }
-.area { margin: 24px 0 0; }
+.area { margin: 20px 0 0; }
 .area summary,
 .planb summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
 .area summary::-webkit-details-marker,
@@ -597,8 +709,8 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
 .area summary::after,
 .planb summary::after {
   content: "";
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex: none;
   background: var(--mute);
   -webkit-mask: var(--m-chev) center / contain no-repeat;
@@ -607,65 +719,49 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
 }
 .area[open] > summary::after,
 .planb[open] > summary::after { transform: rotate(90deg); }
-.area summary { font-weight: 600; font-size: 19px; letter-spacing: -.015em; padding: 6px 0 12px; min-height: 44px; }
-.area summary > span { flex: 1; display: flex; align-items: center; gap: 8px; }
+.area summary { font-weight: 600; font-size: 17px; letter-spacing: -.015em; padding: 6px 0 10px; min-height: 40px; }
+.area summary > span { flex: 1; display: flex; align-items: center; gap: 7px; }
 .area summary .ico { color: var(--accent); }
-.area summary small { color: var(--mute); font-weight: 500; font-size: 13px; letter-spacing: 0; }
-.area summary small b { font-family: var(--num); font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -.04em; margin-right: 2px; font-variant-numeric: tabular-nums; }
+.area summary small { color: var(--mute); font-weight: 500; font-size: 12.5px; }
+.area summary small b { font-family: var(--num); font-size: 18px; font-weight: 700; color: var(--ink); margin-right: 2px; font-variant-numeric: tabular-nums; }
 
-.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .row {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--card);
   border: 1px solid var(--edge);
-  border-radius: 24px;
-  padding: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 16px 32px -22px #000;
+  border-radius: 20px;
+  padding: 15px 16px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 14px 26px -22px #000;
 }
-.rt b { font-size: 17px; line-height: 1.38; font-weight: 600; letter-spacing: -.012em; }
-.rg { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
-.row .meta { margin: 6px 0 0; font-size: 14px; flex: 1 1 auto; }
-.row-actions { display: flex; gap: 8px; margin-top: 16px; }
-.mp {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--edge-2);
-  border-radius: 99px;
-  padding: 0 16px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform .1s ease;
-}
-.mp:active { transform: scale(.96); }
-.mp.mp-go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.rt { padding-right: 76px; }
+.rt b { font-size: 16px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+.rg { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 3px; }
+.row .meta { margin: 5px 0 0; font-size: 13px; flex: 1 1 auto; }
 
 .rec {
   background: rgba(229, 245, 112, .06);
   border: 1px solid rgba(229, 245, 112, .24);
-  border-radius: 28px;
-  padding: 16px;
-  margin: 16px 0;
+  border-radius: 24px;
+  padding: 14px;
+  margin: 14px 0;
 }
-.rec > b { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 12px; line-height: 1.4; }
+.rec > b { display: flex; align-items: center; gap: 7px; font-size: 14px; margin-bottom: 10px; line-height: 1.4; }
 .rec > b .ico { color: var(--accent); }
 
 .planb {
   background: rgba(255, 107, 44, .07);
   border: 1px solid rgba(255, 107, 44, .3);
-  border-radius: 26px;
-  padding: 2px 20px 8px;
-  margin: 14px 0;
+  border-radius: 22px;
+  padding: 2px 16px 8px;
+  margin: 12px 0;
 }
-.planb summary { font-weight: 600; font-size: 15px; line-height: 1.45; padding: 14px 0; min-height: 48px; }
+.planb summary { font-weight: 600; font-size: 14.5px; line-height: 1.45; padding: 12px 0; min-height: 44px; }
 .planb summary > span { flex: 1; }
 .planb summary .ico { color: var(--warm); }
-.planb > .note { margin: 0 0 10px; line-height: 1.75; }
+.planb > .note { margin: 0 0 10px; line-height: 1.7; }
 .planb .item {
   background: transparent;
   border: 0;
@@ -673,45 +769,45 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
   box-shadow: none;
   border-radius: 0;
   margin: 0;
-  padding: 16px 0 8px;
+  padding: 14px 0 8px;
 }
-.planb .t1 { font-size: 24px; }
+.planb .t1 { font-size: 19px; }
 
-.qt { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; margin: 8px 0 2px; font-weight: 600; line-height: 1.5; }
-.qt .ico { margin-top: 3px; width: 13px; height: 13px; }
+.qt { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; margin: 7px 0 2px; font-weight: 600; line-height: 1.45; }
+.qt .ico { margin-top: 2px; width: 13px; height: 13px; }
 .qt-b { color: var(--st); }
 .qt-w { color: var(--tx); }
 .qt-n { color: var(--ic); }
 
 /* ============ Sticky notes ============ */
-.sticky { margin-top: 12px; }
+.sticky { margin-top: 10px; }
 .sticky textarea {
   display: block;
   width: 100%;
   background: var(--note-bg);
   color: var(--note-ink);
   border: 1px solid rgba(255, 214, 10, .18);
-  border-radius: 16px;
-  padding: 11px 13px;
+  border-radius: 14px;
+  padding: 10px 12px;
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.55;
   resize: vertical;
-  min-height: 50px;
+  min-height: 48px;
 }
 .sticky textarea::placeholder { color: var(--note-ph); }
-.daynote { background: var(--note-bg); border: 1px solid rgba(255, 214, 10, .18); border-radius: 24px; padding: 14px 16px; margin: 16px 0 10px; }
+.daynote { background: var(--note-bg); border: 1px solid rgba(255, 214, 10, .2); border-radius: 22px; padding: 14px 16px; margin: 14px 0 18px; }
 .daynote:focus-within { border-color: rgba(255, 214, 10, .5); }
-.daynote b { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--note-ink); margin-bottom: 6px; }
-.daynote textarea { background: transparent; border: 0; padding: 0; border-radius: 0; min-height: 56px; }
+.daynote b { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--note-ink); margin-bottom: 8px; }
+.daynote textarea { background: transparent; border: 0; padding: 0; border-radius: 0; min-height: 92px; }
 .daynote textarea:focus-visible { outline: none; }
 .addn {
-  min-height: 38px;
+  min-height: 34px;
   border: 0;
   background: transparent;
   color: var(--mute);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   padding: 0;
   margin-top: 6px;
@@ -720,17 +816,78 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
 }
 .addn:hover { color: var(--accent); }
 
+/* ============ Shopping List (Notes Tab) ============ */
+.shop-sec {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.shop-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.shop-head h3 .ico { color: var(--accent); }
+.shop-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.shop-list { display: flex; flex-direction: column; gap: 9px; }
+.shop-item {
+  background: var(--card-2);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.shop-item.done { opacity: .65; }
+.shop-item.done .shop-name { text-decoration: line-through; color: var(--mute); }
+.shop-info { min-width: 0; flex: 1; }
+.shop-name { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.shop-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12.5px; color: var(--mute); margin-top: 5px; }
+.shop-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.shop-ctrl { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+.shop-status-sel {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 99px;
+  border: 1px solid var(--edge-2);
+  padding: 4px 24px 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--fill) var(--chev-img) no-repeat right 8px center / 11px;
+  cursor: pointer;
+}
+.shop-status-sel.st-pending { color: var(--tx); border-color: rgba(232, 194, 90, .4); background-color: rgba(232, 194, 90, .12); }
+.shop-status-sel.st-buy { color: var(--fr); border-color: rgba(92, 192, 240, .4); background-color: rgba(92, 192, 240, .12); }
+.shop-status-sel.st-done { color: var(--ic); border-color: rgba(79, 209, 176, .4); background-color: rgba(79, 209, 176, .12); }
+.shop-btns { display: flex; gap: 6px; }
+.shop-empty { text-align: center; color: var(--mute); font-size: 13.5px; padding: 20px 8px; }
+
 /* ============ Toast ============ */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%) translateY(20px);
   background: var(--ink);
   color: var(--bg);
-  padding: 12px 20px;
+  padding: 11px 18px;
   border-radius: 99px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   opacity: 0;
   pointer-events: none;
@@ -775,7 +932,7 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
   .modal { border: 1px solid var(--edge-2); border-radius: 28px; padding: 24px 24px 22px; }
   .modal::before { display: none; }
 }
-.modal h3 { margin: 0 0 16px; font-size: 21px; letter-spacing: -.015em; }
+.modal h3 { margin: 0 0 16px; font-size: 20px; letter-spacing: -.015em; }
 .modal .note { color: var(--mute); }
 .field { margin-bottom: 12px; }
 .field label { display: block; font-size: 12px; font-weight: 600; color: var(--mute); margin: 0 0 6px 2px; }
@@ -787,9 +944,9 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
   background-color: var(--fill);
   color: var(--ink);
   border-radius: 14px;
-  padding: 12px 13px;
+  padding: 11px 13px;
   font: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 .field select { background: var(--fill) var(--chev-img) no-repeat right 12px center / 14px; padding-right: 34px; font-weight: 400; min-height: 0; }
 .field textarea { min-height: 76px; resize: vertical; }
@@ -799,13 +956,13 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .btn {
-  min-height: 46px;
+  min-height: 44px;
   border: 1px solid var(--edge-2);
   background: transparent;
   color: var(--ink);
   border-radius: 99px;
-  padding: 0 22px;
-  font-size: 15px;
+  padding: 0 20px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
   transition: transform .1s ease;
@@ -814,12 +971,11 @@ a.pl:hover { background: var(--fill-2); color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .btn.danger { background: var(--danger); border-color: var(--danger); color: #111214; font-weight: 700; }
 
-footer { color: var(--mute); font-size: 13px; margin-top: 44px; line-height: 1.65; }
+footer { color: var(--mute); font-size: 12.5px; margin-top: 40px; line-height: 1.65; }
 #syncinfo { display: block; margin-top: 6px; }
 
 @media (max-width: 420px) {
   .field-row { grid-template-columns: 1fr; gap: 0; }
-  .dn b { font-size: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -845,23 +1001,29 @@ footer { color: var(--mute); font-size: 13px; margin-top: 44px; line-height: 1.6
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
   <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
   <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
 </svg>
 
 <header class="top">
   <div class="top-in">
     <div>
-      <h1>福岡跨年 6 天 5 夜</h1>
-      <div class="sub">2026/12/31 – 2027/01/05｜住宿：montan HAKATA（博多駅東 3-6-11）</div>
+      <h1 id="tripTitle" class="editable-title" contenteditable="true" spellcheck="false" title="點擊可直接編輯標題">福岡跨年</h1>
+      <div class="sub">
+        2026/12/31 – 2027/01/05｜住宿：
+        <a class="hotel-link" href="https://maps.app.goo.gl/bR3ka5MpNvgoaG7G6" target="_blank" rel="noopener">montan HAKATA（博多駅東 3-6-11）<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
     </div>
     <button id="editToggle" class="edit-toggle" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg>編輯模式</button>
   </div>
 </header>
 
-<!-- 置頂導覽列 -->
+<!-- 精簡置頂導覽列（僅留日期膠囊 tabs） -->
 <div class="stick">
   <div class="stick-in">
     <nav class="days" id="days" role="tablist" aria-label="選擇日期"></nav>
-    <div class="scrub" id="scrub" style="display:none"></div>
   </div>
 </div>
 
@@ -877,26 +1039,29 @@ footer { color: var(--mute); font-size: 13px; margin-top: 44px; line-height: 1.6
   </div>
 
   <!-- 快捷工具列 -->
-  <div class="toolrow">
+  <div class="toolrow" id="toolrow">
     <div class="quickbar" id="quickbar"></div>
     <div class="jumplist" id="jumplist"></div>
   </div>
 
-  <!-- 票券篩選（僅行程頁顯示） -->
-  <div class="filters" id="filters"><span>票券篩選：</span></div>
-
   <section id="day"></section>
 
   <footer>
-    導航按鈕會開啟 Google Maps 路線規劃（可在手機直接喚起 App）。實際班次、營業時間與訂位請出發前再確認。
+    點擊卡片右上角的導航圖示會開啟 Google Maps 路線規劃（可在手機直接喚起 App）。實際班次、營業時間與訂位請出發前再確認。
     <span id="syncinfo"></span>
   </footer>
 </main>
 
-<!-- 底部懸浮切換 -->
+<!-- 右下角懸浮「跳到現在」按鈕 -->
+<button class="fab-now" id="fabNowBtn" title="跳到現在" aria-label="跳到現在">
+  <svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>
+</button>
+
+<!-- 底部懸浮膠囊切換（三個分頁） -->
 <div class="views" id="views">
-  <button data-v="plan" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>行程與導航</button>
-  <button data-v="food" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg>餐廳推薦</button>
+  <button data-v="plan" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>行程</button>
+  <button data-v="food" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg>餐廳</button>
+  <button data-v="notes" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg>筆記</button>
 </div>
 
 <!-- 新增 / 編輯 Modal -->
@@ -914,6 +1079,8 @@ const G = "https://maps.app.goo.gl/";
 const S = "?g_st=ic";
 const STORAGE_DATA_KEY = "fk_data_v2";
 const STORAGE_NOTES_KEY = "fk_notes";
+const STORAGE_TITLE_KEY = "fk_title";
+const STORAGE_SHOP_KEY = "fk_shop_list";
 
 const K = {
   ic: ["交通 IC 卡", "var(--ic)"],
@@ -929,6 +1096,12 @@ const ST = {
   o: ["去年公告營業", "var(--ic)"],
   x: ["可能休息", "var(--danger)"],
   q: ["需確認", "var(--mute)"]
+};
+
+const SHOP_ST = {
+  pending: ["未購買", "st-pending"],
+  buy: ["代購買", "st-buy"],
+  done: ["已購買", "st-done"]
 };
 
 const AC = {
@@ -978,7 +1151,43 @@ const QT = {
   "めんくいや": ["w", "拉麵店尖峰可能排隊・建議 11:00 前或 14:00 後"]
 };
 
-// 預設 6 天完整資料（已清理，無硬編碼索引覆蓋）
+// 航班資訊（第一天與最後一天）
+const FLIGHTS = {
+  "2026-12-31": {
+    route: "Taipei 至 Fukuoka",
+    date: "星期四，十二月 31 2026",
+    depTime: "06:50",
+    depCode: "TPE",
+    depAirport: "TAIWAN TAOYUAN INTL(TPE)",
+    depTerm: "航廈 2",
+    arrTime: "10:00",
+    arrCode: "FUK",
+    arrAirport: "FUKUOKA(FUK)",
+    arrTerm: "航廈 I",
+    duration: "2h10m",
+    cabin: "經濟艙",
+    flightNo: "CI 110 實際承運 China Airlines Ltd.",
+    aircraft: "AIRBUS A330-300"
+  },
+  "2027-01-05": {
+    route: "Fukuoka 至 Taipei",
+    date: "星期二，一月 5 2027",
+    depTime: "11:00",
+    depCode: "FUK",
+    depAirport: "FUKUOKA(FUK)",
+    depTerm: "航廈 I",
+    arrTime: "12:35",
+    arrCode: "TPE",
+    arrAirport: "TAIWAN TAOYUAN INTL(TPE)",
+    arrTerm: "航廈 2",
+    duration: "2h35m",
+    cabin: "經濟艙",
+    flightNo: "CI 111 實際承運 China Airlines Ltd.",
+    aircraft: "AIRBUS A330-300"
+  }
+};
+
+// 預設 6 天完整資料
 const DEFAULT_DATA = {
   D: [
     {
@@ -1354,11 +1563,12 @@ const DEFAULT_DATA = {
 // ===== 狀態管理 =====
 let DATA = loadData();
 let NOTES = loadNotes();
+let SHOP_LIST = loadShopList();
 let OPENN = {};
 let cur = 0;
-let view = "plan";
-let flt = null;
+let view = "plan"; // "plan" | "food" | "notes"
 let mf = "all";
+let shopFilter = "all";
 let me = null;
 let locMsg = "";
 let slotSel = "auto";
@@ -1384,6 +1594,48 @@ function loadNotes() {
 function saveNotes() {
   try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(NOTES)); } catch (e) {}
 }
+function loadShopList() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SHOP_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return [];
+}
+function saveShopList() {
+  try { localStorage.setItem(STORAGE_SHOP_KEY, JSON.stringify(SHOP_LIST)); } catch (e) {}
+}
+
+// ===== 主標題編輯與儲存 =====
+const titleEl = document.getElementById("tripTitle");
+try {
+  const savedTitle = localStorage.getItem(STORAGE_TITLE_KEY);
+  if (savedTitle) {
+    titleEl.textContent = savedTitle;
+    document.title = savedTitle;
+  }
+} catch (e) {}
+
+titleEl.addEventListener("input", () => {
+  const txt = titleEl.textContent.trim() || "福岡跨年";
+  document.title = txt;
+  try { localStorage.setItem(STORAGE_TITLE_KEY, txt); } catch (e) {}
+});
+titleEl.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    titleEl.blur();
+  }
+});
+titleEl.addEventListener("blur", () => {
+  if (!titleEl.textContent.trim()) {
+    titleEl.textContent = "福岡跨年";
+    document.title = "福岡跨年";
+    try { localStorage.setItem(STORAGE_TITLE_KEY, "福岡跨年"); } catch (e) {}
+  }
+});
 
 // ===== 工具函式 =====
 function ico(n) {
@@ -1472,6 +1724,54 @@ function tk(x) {
   return a.length ? `<span class="today-tix"><span>今日票券：</span>${a.map(tag).join("")}</span>` : "";
 }
 
+// ===== 航班卡片渲染 =====
+function renderFlightCard(iso) {
+  const f = FLIGHTS[iso];
+  if (!f) return "";
+  return `
+    <div class="flight-card">
+      <div class="flight-head">
+        <div>
+          <span class="flight-title">${esc(f.route)}</span>
+          <span class="flight-date"> - ${esc(f.date)}</span>
+        </div>
+        <span class="flight-cabin">${esc(f.cabin)}</span>
+      </div>
+      <div class="flight-route-row">
+        <div class="flight-ep">
+          <span class="flight-time">${esc(f.depTime)}</span>
+          <span class="flight-code">${esc(f.depCode)}</span>
+        </div>
+        <div class="flight-mid">
+          <span class="flight-mid-lbl">直飛・總時數 ${esc(f.duration)}</span>
+          <div class="flight-line"></div>
+        </div>
+        <div class="flight-ep end">
+          <span class="flight-time">${esc(f.arrTime)}</span>
+          <span class="flight-code">${esc(f.arrCode)}</span>
+        </div>
+      </div>
+      <div class="flight-detail-title">航班詳細</div>
+      <div class="flight-detail">
+        <div class="flight-dur-col">${esc(f.duration)}</div>
+        <div class="flight-track">
+          <div class="flight-stop">
+            <strong>${esc(f.depTime)} ${esc(f.route.split(" 至 ")[0])}</strong>
+            <span>${esc(f.depAirport)} · ${esc(f.depTerm)}</span>
+          </div>
+          <div class="flight-stop">
+            <strong>${esc(f.arrTime)} ${esc(f.route.split(" 至 ")[1])}</strong>
+            <span>${esc(f.arrAirport)} · ${esc(f.arrTerm)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="flight-meta">
+        ${esc(f.flightNo)}<br>
+        ${esc(f.aircraft)}
+      </div>
+    </div>`;
+}
+
 // ===== 便利貼 =====
 function noteBox(k) {
   const v = NOTES[k] || "";
@@ -1482,7 +1782,55 @@ function noteBox(k) {
 }
 function dayNote(d) {
   const k = nk("day|" + d);
-  return `<div class="sticky daynote"><b>${ico("note")}這一天的筆記／待辦</b><textarea data-nk="${k}" rows="3" placeholder="例如：要預約的店、想買的東西、備註…">${esc(NOTES[k] || "")}</textarea></div>`;
+  return `<div class="sticky daynote"><b>${ico("note")}這一天的筆記／待辦（${esc(d)}）</b><textarea data-nk="${k}" rows="4" placeholder="例如：要預約的店、集合注意事項、行程備註…">${esc(NOTES[k] || "")}</textarea></div>`;
+}
+
+// ===== 購物清單（筆記分頁）=====
+function renderShoppingSection() {
+  const filtered = SHOP_LIST.map((it, i) => Object.assign({}, it, { _idx: i }))
+    .filter(it => shopFilter === "all" || it.status === shopFilter);
+
+  const listHtml = filtered.length
+    ? filtered.map(it => {
+        const stMeta = SHOP_ST[it.status] || SHOP_ST.pending;
+        return `
+          <div class="shop-item${it.status === "done" ? " done" : ""}">
+            <div class="shop-info">
+              <div class="shop-name">${esc(it.item)}</div>
+              <div class="shop-meta">
+                ${it.store ? `<span>${ico("pin")}${esc(it.store)}</span>` : ""}
+                ${it.price ? `<span>💰 ${esc(it.price)}</span>` : ""}
+              </div>
+            </div>
+            <div class="shop-ctrl">
+              <select class="shop-status-sel ${stMeta[1]}" data-shop-status="${it._idx}" aria-label="購買狀態">
+                <option value="pending"${it.status === "pending" ? " selected" : ""}>未購買</option>
+                <option value="buy"${it.status === "buy" ? " selected" : ""}>代購買</option>
+                <option value="done"${it.status === "done" ? " selected" : ""}>已購買</option>
+              </select>
+              <div class="shop-btns">
+                <button class="icon-btn" data-edit-shop="${it._idx}" aria-label="編輯">${ico("pencil")}</button>
+                <button class="icon-btn del" data-del-shop="${it._idx}" aria-label="刪除">${ico("trash")}</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("")
+    : `<div class="shop-empty">目前沒有符合條件的購物項目，點右上方「新增」開始記錄！</div>`;
+
+  return `
+    <div class="shop-sec">
+      <div class="shop-head">
+        <h3>${ico("bag")}購物清單（共 ${SHOP_LIST.length} 項）</h3>
+        <button class="qbtn primary" data-add-shop="1">${ico("plus")}新增</button>
+      </div>
+      <div class="shop-filters">
+        <button class="chip" data-sf="all" aria-pressed="${shopFilter === "all"}">全部</button>
+        <button class="chip" data-sf="pending" aria-pressed="${shopFilter === "pending"}">未購買</button>
+        <button class="chip" data-sf="buy" aria-pressed="${shopFilter === "buy"}">代購買</button>
+        <button class="chip" data-sf="done" aria-pressed="${shopFilter === "done"}">已購買</button>
+      </div>
+      <div class="shop-list">${listHtml}</div>
+    </div>`;
 }
 
 // ===== 定位 =====
@@ -1509,7 +1857,7 @@ function locate() {
   );
 }
 
-// ===== 單一統一的餐廳卡片渲染函式 =====
+// ===== 餐廳卡片渲染（右上角精簡圓形 icon）=====
 function renderRestaurantRow(item, poolName, idx) {
   const q = item.q && item.q !== "@" ? item.q : item.n + " 福岡";
   const mapUrl = item.u || place(q);
@@ -1520,6 +1868,10 @@ function renderRestaurantRow(item, poolName, idx) {
 
   return `
     <div class="row">
+      <div class="corner-actions">
+        <a class="icon-circle" target="_blank" rel="noopener" href="${esc(mapUrl)}" title="查看地圖" aria-label="查看地圖">${ico("pin")}</a>
+        <a class="icon-circle go-ico" target="_blank" rel="noopener" href="${esc(navUrl)}" title="Google Maps 導航" aria-label="Google Maps 導航">${ico("nav")}</a>
+      </div>
       <div class="rt"><b>${esc(item.n)}</b></div>
       <div class="rg">
         <span class="tag" style="--c:${stInfo[1]}">${stInfo[0]}</span>
@@ -1529,10 +1881,6 @@ function renderRestaurantRow(item, poolName, idx) {
       </div>
       ${qline(item.n)}
       <div class="meta">${esc(item.d || "")}</div>
-      <div class="row-actions">
-        <a class="mp" target="_blank" rel="noopener" href="${esc(mapUrl)}">地圖 ↗</a>
-        <a class="mp mp-go" target="_blank" rel="noopener" href="${esc(navUrl)}">導航 ↗</a>
-      </div>
       <div class="card-tools" style="margin-top:10px;">
         <button class="icon-btn" data-edit-res="${poolName}:${idx}">${ico("pencil")}編輯</button>
         <button class="icon-btn del" data-del-res="${poolName}:${idx}">刪除</button>
@@ -1541,7 +1889,7 @@ function renderRestaurantRow(item, poolName, idx) {
     </div>`;
 }
 
-// ===== 單一統一的餐廳頁渲染函式 =====
+// ===== 餐廳頁渲染 =====
 function renderFoodPage(dayRes) {
   const items = (dayRes.items || []).map((it, i) => Object.assign({}, it, { _pool: "day", _idx: i, _fam: fam(it.c || "") }));
   const use = me && !me.far;
@@ -1640,12 +1988,13 @@ function renderFoodPage(dayRes) {
   return h;
 }
 
+// ===== 交通路段（右上角圓形導航 icon）=====
 function renderSeg(s) {
-  return `<div class="seg${flt && flt !== s.k ? " dim" : ""}" data-k="${s.k}" style="--c:${K[s.k][1]}">
+  return `<div class="seg" data-k="${s.k}" style="--c:${K[s.k][1]}">
+    <a class="corner-nav" target="_blank" rel="noopener" href="${esc(nav(s))}" title="Google Maps 導航" aria-label="Google Maps 導航">${ico("nav")}</a>
     <div class="seg-top">${tag(s.k)}${s.alt ? '<span class="alt">備案</span>' : ""}</div>
     <div class="route"><span>${esc(s.f)}</span><i>→</i><span>${esc(s.t)}</span></div>
     <div class="meta">${esc(s.d || "")}</div>
-    <a class="go" target="_blank" rel="noopener" href="${esc(nav(s))}">${ico("nav")}Google Maps 導航</a>
   </div>`;
 }
 
@@ -1663,15 +2012,14 @@ function renderPlanB(b) {
 // ===== 主渲染 =====
 const dayEl = document.getElementById("day");
 const daysEl = document.getElementById("days");
-const fEl = document.getElementById("filters");
+const toolrowEl = document.getElementById("toolrow");
 const quickEl = document.getElementById("quickbar");
 const jumpEl = document.getElementById("jumplist");
+const fabNowBtn = document.getElementById("fabNowBtn");
 
 function renderDaysTabs() {
   daysEl.innerHTML = DATA.D.map((x, i) => `<button role="tab" data-i="${i}" aria-selected="${i === cur}">Day <b>${i + 1}</b><small>${x.d}（${x.w}）</small></button>`).join("");
 }
-
-fEl.insertAdjacentHTML("beforeend", Object.keys(K).map(k => `<button class="chip" data-k="${k}" aria-pressed="false" style="--c:${K[k][1]}">${K[k][0]}</button>`).join(""));
 
 function render() {
   document.body.classList.toggle("editing", editMode);
@@ -1679,34 +2027,39 @@ function render() {
   document.getElementById("editBar").classList.toggle("show", editMode);
 
   renderDaysTabs();
-  [].forEach.call(fEl.querySelectorAll(".chip"), b => b.setAttribute("aria-pressed", b.dataset.k === flt));
   [].forEach.call(document.querySelectorAll("#views button"), b => b.setAttribute("aria-pressed", b.dataset.v === view));
+
+  // 右下角「跳到現在」按鈕僅於行程頁顯示
+  fabNowBtn.classList.toggle("hidden", view !== "plan");
 
   const x = DATA.D[cur];
 
   // 快捷工具列
   if (view === "plan") {
-    quickEl.innerHTML = `<button class="qbtn primary" id="jumpNowBtn">${ico("target")}跳到現在</button>`;
+    toolrowEl.style.display = "flex";
+    quickEl.innerHTML = "";
     jumpEl.style.display = "flex";
     jumpEl.innerHTML = (x.it || []).map((it, i) => {
       const shortTime = String(it.t || "").split(/[–-]/)[0].trim();
       const shortTitle = it.h.length > 10 ? it.h.slice(0, 10) + "…" : it.h;
       return `<button class="jump-chip" data-jump="${i}"><b>${esc(shortTime)}</b>${esc(shortTitle)}</button>`;
     }).join("");
-    fEl.style.display = "flex";
-  } else {
+  } else if (view === "food") {
+    toolrowEl.style.display = "flex";
     quickEl.innerHTML = `
       <button class="qbtn" id="expandAllBtn">${ico("chev-d")}全部展開</button>
       <button class="qbtn" id="collapseAllBtn">${ico("chev-r")}全部收合</button>
     `;
     jumpEl.style.display = "none";
-    fEl.style.display = "none";
+  } else {
+    toolrowEl.style.display = "none";
   }
 
   if (view === "plan") {
     let h = `<h2 class="dayh"><span class="dn"><small>Day</small> <b>${cur + 1}</b></span><span class="dd">｜${x.d}（${x.w}）</span></h2><p class="dnote">${esc(x.t)}${tk(x)}</p>`;
+    // 第一天與最後一天顯示機票卡片
+    h += renderFlightCard(x.iso);
     if (x.b) h += renderPlanB(x.b);
-    h += dayNote(x.d);
 
     h += '<div class="tl">';
     (x.it || []).forEach((it, i) => {
@@ -1733,136 +2086,21 @@ function render() {
     h += "</div>";
     h += `<button class="add-card-btn" data-add-it="1">＋ 新增行程到 Day ${cur + 1}</button>`;
     dayEl.innerHTML = h;
+  } else if (view === "food") {
+    dayEl.innerHTML = renderFoodPage(DATA.R[cur]);
   } else {
-    dayEl.innerHTML = dayNote(x.d) + renderFoodPage(DATA.R[cur]);
-  }
-  renderScrub();
-}
-
-// ===== 頂部刻度時間軸（依當日行程時間自動產生；僅為顯示層，不改動資料）=====
-const scrubEl = document.getElementById("scrub");
-let SC = null;
-
-function hm(m) {
-  m = ((m % 1440) + 1440) % 1440;
-  return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
-}
-function parseRange(t) {
-  const m = String(t || "").match(/(\d{1,2}):(\d{2})(?:\s*[–-]\s*(\d{1,2}):(\d{2}))?/);
-  if (!m) return null;
-  const s = +m[1] * 60 + +m[2];
-  let e = m[3] != null ? +m[3] * 60 + +m[4] : null;
-  if (e !== null && e < s) e += 1440;
-  return { s, e };
-}
-function durHtml(d) {
-  const h = Math.floor(d / 60), m = d % 60;
-  if (h && m) return `<b>${h}</b>小時<b>${m}</b>分`;
-  if (h) return `<b>${h}</b>小時`;
-  return `<b>${m}</b>分鐘`;
-}
-
-function renderScrub() {
-  SC = null;
-  if (view !== "plan") { scrubEl.style.display = "none"; scrubEl.innerHTML = ""; return; }
-  const list = DATA.D[cur].it || [];
-  const rs = [];
-  list.forEach((it, i) => {
-    const r = parseRange(it.t);
-    if (r) rs.push({ i, s: r.s, e: r.e, ee: r.e != null ? r.e : r.s + 30 });
-  });
-  if (!rs.length) { scrubEl.style.display = "none"; scrubEl.innerHTML = ""; return; }
-
-  let lo = Math.floor(Math.min(...rs.map(r => r.s)) / 60) * 60;
-  let hi = Math.ceil(Math.max(...rs.map(r => r.ee)) / 60) * 60;
-  if (hi - lo < 240) hi = lo + 240;
-  const N = 72, step = (hi - lo) / N;
-  let ticks = "";
-  for (let k = 0; k < N; k++) {
-    const a = lo + k * step, b = a + step;
-    const hit = rs.find(r => r.s < b && r.ee > a);
-    ticks += hit ? `<i class="in" data-i="${hit.i}"></i>` : "<i></i>";
-  }
-  scrubEl.style.display = "block";
-  scrubEl.innerHTML =
-    `<div class="sc-read" id="scRead"></div>` +
-    `<div class="sc-bar" id="scBar" role="group" aria-label="當日時間軸，點擊可跳到該時段">${ticks}<span class="sc-now" id="scNow"></span><span class="sc-mark" id="scMark"></span></div>` +
-    `<div class="sc-lab"><span>${(lo / 60) % 24}:00</span><span>${(hi / 60) % 24}:00</span></div>`;
-  SC = { rs, lo, hi, active: -2 };
-  updateNowMarker();
-  syncScrub(true);
-}
-
-function updateNowMarker() {
-  const el = document.getElementById("scNow");
-  if (!el || !SC) return;
-  const jst = jstNow();
-  const iso = `${jst.getFullYear()}-${String(jst.getMonth() + 1).padStart(2, "0")}-${String(jst.getDate()).padStart(2, "0")}`;
-  const m = jst.getHours() * 60 + jst.getMinutes();
-  if (DATA.D[cur].iso === iso && m >= SC.lo && m <= SC.hi) {
-    el.style.left = ((m - SC.lo) / (SC.hi - SC.lo) * 100) + "%";
-    el.style.display = "block";
-  } else {
-    el.style.display = "none";
+    dayEl.innerHTML = `<h2 class="dayh"><span class="dn"><small>Day</small> <b>${cur + 1}</b></span><span class="dd">｜${x.d}（${x.w}）筆記與購物</span></h2>`
+      + dayNote(x.d)
+      + renderShoppingSection();
   }
 }
-
-function activeIndex() {
-  const els = dayEl.querySelectorAll(".tl > .item");
-  if (!els.length) return -1;
-  const stick = document.querySelector(".stick");
-  const y = (stick ? stick.getBoundingClientRect().bottom : 0) + 28;
-  let idx = 0;
-  els.forEach((el, i) => { if (el.getBoundingClientRect().top <= y) idx = i; });
-  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = els.length - 1;
-  return idx;
-}
-
-function syncScrub(force) {
-  if (!SC) return;
-  const idx = activeIndex();
-  if (idx === SC.active && !force) return;
-  SC.active = idx;
-
-  dayEl.querySelectorAll(".tl > .item").forEach((el, i) => el.classList.toggle("cur", i === idx));
-  scrubEl.querySelectorAll(".sc-bar i.in").forEach(t => t.classList.toggle("on", +t.dataset.i === idx));
-
-  const r = SC.rs.find(r => r.i === idx);
-  const read = document.getElementById("scRead");
-  const mark = document.getElementById("scMark");
-  if (r) {
-    read.innerHTML =
-      `<span class="sr-t">${hm(r.s)}</span>` +
-      (r.e != null ? `<span class="sr-e">–${hm(r.e)}</span><span class="sr-d">${durHtml(r.e - r.s)}</span>` : "");
-    mark.style.display = "block";
-    mark.style.left = ((r.s - SC.lo) / (SC.hi - SC.lo) * 100) + "%";
-  } else {
-    read.innerHTML = `<span class="sr-t">--:--</span>`;
-    mark.style.display = "none";
-  }
-}
-
-scrubEl.addEventListener("click", e => {
-  const bar = e.target.closest(".sc-bar");
-  if (!bar || !SC) return;
-  const rect = bar.getBoundingClientRect();
-  const m = SC.lo + ((e.clientX - rect.left) / rect.width) * (SC.hi - SC.lo);
-  let best = SC.rs[0], bd = Infinity;
-  SC.rs.forEach(r => {
-    const d = m < r.s ? r.s - m : m > r.ee ? m - r.ee : 0;
-    if (d < bd) { bd = d; best = r; }
-  });
-  scrollToItem(best.i);
-});
-let _scRaf = 0;
-window.addEventListener("scroll", () => {
-  if (_scRaf) return;
-  _scRaf = requestAnimationFrame(() => { _scRaf = 0; syncScrub(); });
-}, { passive: true });
-setInterval(updateNowMarker, 60000);
 
 // ===== 跳到現在（日本時間 UTC+9）=====
 function jumpToNow() {
+  if (view !== "plan") {
+    view = "plan";
+    render();
+  }
   const jst = jstNow();
   const iso = `${jst.getFullYear()}-${String(jst.getMonth() + 1).padStart(2, "0")}-${String(jst.getDate()).padStart(2, "0")}`;
   const dayIdx = DATA.D.findIndex(d => d.iso === iso);
@@ -1896,7 +2134,7 @@ function scrollToItem(i) {
   setTimeout(() => el.classList.remove("highlight"), 1800);
 }
 
-// ===== Modal 新增 / 編輯行程與餐廳 =====
+// ===== Modal 新增 / 編輯行程、餐廳與購物清單 =====
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalBox = document.getElementById("modalBox");
 
@@ -2036,6 +2274,49 @@ function openRestaurantModal(pool, idx) {
   };
 }
 
+function openShopModal(idx) {
+  const isNew = idx === null;
+  const item = isNew ? { store: "", item: "", price: "", status: "pending" } : SHOP_LIST[idx];
+
+  openModal(`
+    <h3>${isNew ? "新增購物項目" : "編輯購物項目"}</h3>
+    <div class="field"><label>買什麼 *</label><input id="s_item" value="${esc(item.item || "")}" placeholder="例如：合利他命 EX Plus"></div>
+    <div class="field"><label>哪裡買</label><input id="s_store" value="${esc(item.store || "")}" placeholder="例如：SUGI 藥局 博多車站東店"></div>
+    <div class="field-row">
+      <div class="field"><label>大概價格</label><input id="s_price" value="${esc(item.price || "")}" placeholder="例如：¥5,500"></div>
+      <div class="field"><label>狀態</label>
+        <select id="s_status">
+          <option value="pending"${item.status === "pending" ? " selected" : ""}>未購買</option>
+          <option value="buy"${item.status === "buy" ? " selected" : ""}>代購買</option>
+          <option value="done"${item.status === "done" ? " selected" : ""}>已購買</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="s_cancel">取消</button>
+      <button class="btn primary" id="s_save">儲存</button>
+    </div>
+  `);
+
+  document.getElementById("s_cancel").onclick = closeModal;
+  document.getElementById("s_save").onclick = () => {
+    const name = document.getElementById("s_item").value.trim();
+    if (!name) { showToast("請填寫要買的項目"); return; }
+    const next = {
+      item: name,
+      store: document.getElementById("s_store").value.trim(),
+      price: document.getElementById("s_price").value.trim(),
+      status: document.getElementById("s_status").value
+    };
+    if (isNew) SHOP_LIST.unshift(next);
+    else SHOP_LIST[idx] = next;
+    saveShopList();
+    closeModal();
+    render();
+    showToast(isNew ? "已新增購物項目" : "已儲存購物項目");
+  };
+}
+
 // ===== 匯出與重設 =====
 function downloadFile(filename, content, type) {
   const blob = new Blob([content], { type });
@@ -2047,7 +2328,7 @@ function downloadFile(filename, content, type) {
 }
 
 document.getElementById("exportJsonBtn").onclick = () => {
-  downloadFile("fukuoka-trip-backup.json", JSON.stringify({ data: DATA, notes: NOTES }, null, 2), "application/json");
+  downloadFile("fukuoka-trip-backup.json", JSON.stringify({ data: DATA, notes: NOTES, shopList: SHOP_LIST }, null, 2), "application/json");
   showToast("已下載 JSON 備份檔");
 };
 document.getElementById("exportHtmlBtn").onclick = () => {
@@ -2057,7 +2338,7 @@ document.getElementById("exportHtmlBtn").onclick = () => {
 document.getElementById("resetDataBtn").onclick = () => {
   openModal(`
     <h3>重設為預設資料</h3>
-    <p class="note">確定要清除所有編輯過的行程與餐廳變更，還原成最初的福岡 6 天 5 夜預設資料嗎？（便利貼筆記不會被清除）</p>
+    <p class="note">確定要清除所有編輯過的行程與餐廳變更，還原成最初的福岡跨年預設資料嗎？（便利貼筆記與購物清單不會被清除）</p>
     <div class="modal-actions">
       <button class="btn" id="rs_cancel">取消</button>
       <button class="btn danger" id="rs_confirm">確定重設</button>
@@ -2079,6 +2360,8 @@ document.getElementById("editToggle").onclick = () => {
   render();
   showToast(editMode ? "已進入編輯模式" : "已結束編輯模式");
 };
+fabNowBtn.onclick = jumpToNow;
+
 document.getElementById("views").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -2093,14 +2376,7 @@ daysEl.onclick = e => {
   render();
   window.scrollTo({ top: 0 });
 };
-fEl.onclick = e => {
-  const b = e.target.closest(".chip");
-  if (!b) return;
-  flt = flt === b.dataset.k ? null : b.dataset.k;
-  render();
-};
 quickEl.onclick = e => {
-  if (e.target.closest("#jumpNowBtn")) jumpToNow();
   if (e.target.closest("#expandAllBtn")) dayEl.querySelectorAll("details.area").forEach(d => d.open = true);
   if (e.target.closest("#collapseAllBtn")) dayEl.querySelectorAll("details.area").forEach(d => d.open = false);
 };
@@ -2116,12 +2392,28 @@ dayEl.addEventListener("click", e => {
   const fBtn = e.target.closest("[data-f]");
   if (fBtn) { mf = fBtn.dataset.f; render(); return; }
 
+  const sfBtn = e.target.closest("[data-sf]");
+  if (sfBtn) { shopFilter = sfBtn.dataset.sf; render(); return; }
+
   const addn = e.target.closest("[data-addn]");
   if (addn) {
     OPENN[addn.dataset.addn] = 1;
     render();
     const t = dayEl.querySelector(`textarea[data-nk="${addn.dataset.addn}"]`);
     if (t) t.focus();
+    return;
+  }
+
+  // 購物清單事件
+  if (e.target.closest("[data-add-shop]")) { openShopModal(null); return; }
+  const editShop = e.target.closest("[data-edit-shop]");
+  if (editShop) { openShopModal(+editShop.dataset.editShop); return; }
+  const delShop = e.target.closest("[data-del-shop]");
+  if (delShop) {
+    SHOP_LIST.splice(+delShop.dataset.delShop, 1);
+    saveShopList();
+    render();
+    showToast("已刪除購物項目");
     return;
   }
 
@@ -2179,6 +2471,13 @@ dayEl.addEventListener("change", e => {
   } else if (t.id === "slotSel") {
     slotSel = t.value;
     render();
+  } else if (t.dataset.shopStatus != null) {
+    const idx = +t.dataset.shopStatus;
+    if (SHOP_LIST[idx]) {
+      SHOP_LIST[idx].status = t.value;
+      saveShopList();
+      render();
+    }
   }
 });
 
@@ -2199,7 +2498,7 @@ dayEl.addEventListener("input", e => {
   if (i >= 0) cur = i;
 })();
 
-document.getElementById("syncinfo").textContent = "📝 筆記與編輯內容皆自動儲存於此瀏覽器，建議定期在「編輯模式」匯出 JSON 備份。";
+document.getElementById("syncinfo").textContent = "📝 標題、筆記、購物清單與編輯內容皆自動儲存於此瀏覽器，建議定期在「編輯模式」匯出 JSON 備份。";
 render();
 </script>
 </body>
